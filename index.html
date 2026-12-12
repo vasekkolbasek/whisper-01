@@ -1,0 +1,2100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d292e">
+  <title>Шёпот при дворе</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 7L10 15L16 3L22 15L31 7L27 27H5Z' fill='%23f8c56d'/%3E%3C/svg%3E">
+  <style>
+:root {
+  color-scheme: dark;
+  --ivory:#fff3ce;
+  --gold:#f2c573;
+  --shadow:#160f19;
+  --rose:#b22b40;
+  --body:"Georgia","Times New Roman",serif;
+  --title:"Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font:17px/1.35 var(--body);
+  background:#0b1d22;
+  color:var(--ivory);
+  -webkit-tap-highlight-color:transparent;
+}
+* { box-sizing:border-box }
+body,h1,h2,p { margin:0 }
+body { overflow:hidden; user-select:none; -webkit-user-select:none }
+button { position:relative; border:none; font:inherit; background:none; padding:0; color:inherit; touch-action:manipulation; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:9px; white-space:nowrap; min-height:44px }
+button:disabled { cursor:default; opacity:1 }
+button:focus-visible { outline:3px solid #fffbd9; outline-offset:3px }
+button:active:enabled { scale:.975 }
+[hidden]{display:none!important}
+.icon { width:23px; height:23px; flex:none }
+.prop { display:block; width:100%; height:100% }
+.sr { position:absolute; width:1px;height:1px;overflow:hidden;clip-path:inset(100%) }
+#scenery,#scenery>div { position:absolute; inset:0; overflow:hidden; pointer-events:none }
+#scenery { background:radial-gradient(ellipse at 50% 30%, #256264 0%, #15464a 43%, #0c3036 67%,#091623 93%) }
+.wall { opacity:.098 }
+.light { background:linear-gradient(to bottom, #05141fbd, transparent 26%,transparent 73%,#120c1b6e),repeating-linear-gradient(90deg,transparent 0%,#00182019 8%,transparent 16.66%),radial-gradient(ellipse 42% 85% at 50% 15%, #fae3aa18, transparent 84%) }
+#scenery .wing { right:auto; width:min(35vw,76vh); overflow:visible; filter:drop-shadow(3px 9px 10px #030c19a8) }
+#scenery .right { left:auto; right:0; transform:scaleX(-1) }
+.wing>svg:first-child { width:100%; height:100% }
+.wing>svg+svg { position:absolute; top:41%; width:44%; left:6%; filter:drop-shadow(0 3px 2px #22111c99) }
+.flame { transform-origin:0 -40px; animation:dance 2.8s infinite ease-in-out alternate }
+@keyframes dance { 30%{transform:skewX(8deg) scaleY(.95)} 65%{transform:skewX(-9deg) scaleY(1.09)} }
+.shade { background:radial-gradient(ellipse 78% 78% at 50% 53%,transparent 48%,#10091b55 83%,#10061bb0 110%), linear-gradient(#1a071537,transparent 20%,transparent 76%,#10091c88) }
+.grain { opacity:.105; mix-blend-mode:soft-light }
+.dust i { position:absolute;display:block;width:2px;height:2px;background:#ffe291;box-shadow:0 0 7px 1px #ffae46;border-radius:100% }
+.dust i.star { width:11px;height:15px;clip-path:polygon(50% 0,61% 40%,100% 50%,61% 57%,50% 100%,39% 57%,0 50%,39% 40%) }
+main { position:relative; display:grid; height:100vh; height:100dvh; grid-template-rows:auto minmax(0,1fr) auto auto; padding-top:env(safe-area-inset-top); isolation:isolate }
+header { position:relative; display:grid; grid-template-columns:1fr minmax(auto,70%) 1fr; align-items:start; padding:clamp(10px,2.4vh,30px) 2.7vw 1.3vh; text-align:center; text-shadow:0 2px 6px #041422 }
+#heading { grid-column:2; grid-row:1; justify-self:center }
+h1,h2 { font-family:var(--title); line-height:1.13 }
+h1 { display:flex; align-items:center; justify-content:center; gap:18px; font-size:clamp(30px,min(5vh,4.2vw),58px); color:#ffedbb; filter:drop-shadow(0 2px 1px #130e1c); white-space:nowrap }
+.sprig { width:clamp(45px,9vw,145px); flex-shrink:1; min-width:0 }
+.sprig:last-child { transform:scaleX(-1) }
+#mission { font-size:clamp(16px,min(2.15vh,1.56vw),23px); line-height:1.28; margin:6px auto 0; color:#fff5da; text-wrap:balance; text-shadow:0 1px 3px #100f17,0 0 7px #051b21 }
+header::before { content:''; z-index:-1; position:absolute; inset:0 7% -18%; background:radial-gradient(ellipse at 50% 30%, #091c26ba 0%, #091c2666 50%,transparent 73%) }
+#scenes { justify-self:start; padding:0 16px; height:48px; font-size:clamp(15px,1.2vw,20px); font-weight:bold }
+#scenes em { font-style:normal; opacity:.72; font-weight:normal }
+#scenes .icon:last-child { width:17px }
+nav { display:flex; gap:12px; justify-self:end; grid-column:3 }
+.brass,.action {
+  color:#ffe3a1;
+  background:linear-gradient(#274449,#0f262e 55%,#0d2028);
+  text-shadow:0 1px 2px #120d19;
+  border:1.5px solid #d5a55a; border-radius:11px;
+  box-shadow:inset 0 0 0 2px #0e232c,inset 0 0 0 3px #ffd36b38,0 3px 0 #120d1b,0 5px 13px #130d1c69;
+}
+.disc { width:48px; height:48px; border-radius:50%; font:bold 27px var(--title) }
+button:enabled:is(.brass,.action,.primary):hover { filter:brightness(1.21) }
+#stage { width:min(86%,140vh,1510px); justify-self:center; position:relative; grid-row:2; min-width:0 }
+#threads,#cast,#letters { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+#threads,#letters { pointer-events:none }
+#threads g { --thread:#ecc071; --shine:#f9dd90; transition:opacity .25s }
+#threads .gap { fill:none;stroke:#0c292e;stroke-width:6;opacity:.72 }
+#threads .silk { fill:none;stroke:var(--thread); stroke-width:2; stroke-linecap:round }
+#threads .knot { fill:inherit;stroke:#6e441b;stroke-width:.7 }
+#threads>g { fill:var(--shine) }
+#threads .active .silk,#threads .lit .silk { stroke-width:3.3; filter:drop-shadow(0 0 3px var(--thread)) }
+#threads .active { --thread:#fff7a4; --shine:#fffde7 }
+#threads .carriage { --thread:#82d8ff; --shine:#b8e4ff }
+#threads .rings { --thread:#ffda65 }
+#threads .late .silk { stroke-dasharray:6 6;stroke-width:3 }
+#threads .late { opacity:.76 }
+#threads .blocked .silk { stroke:#fff; stroke-dasharray:2 8 }
+#threads .faint { opacity:.53 }
+#threads .dim { opacity:.095 }
+.guest {
+  position:absolute; display:flex; flex-direction:column; gap:0;
+  width:var(--size); transform:translateX(-50%); overflow:visible;
+  border-radius:45% 45% 19% 19%; color:#fff4d6; font-size:var(--font);
+  line-height:1; transition:filter .25s,opacity .28s;
+  --name:min(1.06 * var(--size), 9em);
+  --ribbon1:#8a2c39; --ribbon2:#4c172b;
+}
+.guest:active:enabled { scale:1 }
+.guest::before { content:''; position:absolute; inset:-5% -11% 1%; z-index:-1; background:radial-gradient(ellipse,#fcb94666, transparent 69%); pointer-events:none }
+.guest:focus-visible { z-index:5; border-radius:12px }
+.bust { display:block; width:100%; height:var(--size); position:relative; transition:transform .18s ease-out,filter .2s; filter:drop-shadow(0 4px 3px #0a0a17bb) }
+.portrait { display:block; width:100%;height:100%;overflow:visible }
+.guest.invite .bust { filter:drop-shadow(0 3px 2px #151120) drop-shadow(0 0 9px #ffe26aaf) }
+.guest:is(.selected,.inspect,.invite)::before { background:radial-gradient(ellipse,#ffc853b0,transparent 70%) }
+.guest:is(.inspect,.selected) .bust { transform:translateY(-3%) scale(1.055); filter:drop-shadow(0 0 2px #fff9ab) drop-shadow(0 0 7px #ffbd36) }
+.guest:is(.selected,.inspect) .ribbon span { color:#372026; background:linear-gradient(#fff4c4,#edb451); text-shadow:none }
+@media(hover:hover) { .guest:enabled:hover .bust { transform:translateY(-4px) scale(1.04); filter:drop-shadow(0 0 5px #ffe98bc9) } }
+.movable { --ribbon1:#19616a; --ribbon2:#0b2d3e }
+.bride { --ribbon1:#b5324b; --ribbon2:#6f1c39 }
+.ribbon { margin-top:calc(-1 * var(--overlap)); position:relative; filter:drop-shadow(0 2px 2px #0b121cbd); display:flex; align-items:center; justify-content:center }
+.ribbon::before { position:absolute; content:''; width:calc(100% + 1.6em); top:17%; height:92%; background:linear-gradient(#310f19,var(--ribbon1) 35%, var(--ribbon2) 85%,#885932);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%) }
+.ribbon span { z-index:1; min-width:var(--name); height:var(--label); display:flex; align-items:center; justify-content:center;
+  padding:0 .72em; background:linear-gradient(var(--ribbon1),var(--ribbon2)); border:1.5px solid #efbc6d; border-radius:5px;
+  font-weight:bold; text-shadow:0px 2px 1px #110c1b; box-shadow:inset 0 0 4px #0c1519b5 }
+.goal,.speech:not(:empty) { display:flex; align-items:center; justify-content:center; gap:.3em; color:#402421; font-weight:bold; border:1.5px solid #d3a24d; box-shadow:0 2px 0 #7c4728,0 3px 5px #110f1dc7; background:linear-gradient(#fff2c9,#f2cf89) }
+.goal { height:calc(var(--goal) - 4px); margin-top:4px; padding:0 .85em 0 .4em; border-radius:3em; font-size:calc(var(--font) * .96) }
+.goal .prop { width:1.65em; height:1.65em }
+.guest.irrelevant .bust { filter:saturate(.6) brightness(.77) }
+.speech:not(:empty) { position:absolute; bottom:calc(100% + 2px); background:#fff3d4; color:#351e1c; height:var(--cloud); border-radius:9px; font-size:calc(var(--font)*.88); padding:0 5px; gap:.35em; line-height:1; z-index:1 }
+.speech:not(:empty)::after { content:''; position:absolute; top:100%; left:42%; width:0;height:0; border-top:6px solid #fff3d4; border-left:5px solid transparent; border-right:5px solid transparent }
+.speech>span { display:flex; align-items:center; gap:3px }
+.speech .prop { height:1.42em; width:1.42em }
+.speech b { font-family:Georgia,serif; color:#ffefc2; background:#253f42; display:grid; place-items:center; border-radius:50%; width:1.23em; height:1.23em }
+.flipped .speech>span:first-child { animation:flipOut .37s forwards step-end }
+.flipped .speech>span+span { animation:flipIn .37s forwards step-end }
+.flipped .speech { animation:turn .56s ease-in-out }
+.flipped.traced .speech>span:first-child { animation:none }
+.flipped.traced .speech>span+span { animation:none;display:none }
+@keyframes flipOut { to {display:none} }
+@keyframes flipIn { from {display:none} to {display:flex} }
+@keyframes turn { 55% {transform:rotateX(90deg)} }
+.seal { position:absolute; top:calc(var(--size) - var(--overlap) - 1.25em); right:-3%; width:1.48em; height:1.48em; border-radius:50%; background:#226f4c; border:1.4px solid #ffe6a3;display:grid;place-items:center;box-shadow:1px 2px 2px #140b1988 }
+.seal .icon { width:85%;height:85%;stroke-width:3 }
+.seal.no { background:#b72133 }
+.fan,.scroll,.pocket { position:absolute; width:42%; top:34%; right:-15%;filter:drop-shadow(0 2px 1px #20142188);pointer-events:none }
+.fan { right:auto;left:-9% }
+.fan .prop+.prop { position:absolute;top:-50%;left:0;animation:drop .8s both ease-in }
+@keyframes drop { 20%{ transform:rotate(15deg) } 100%{transform:translate(20%,135%) rotate(-40deg);opacity:0} }
+.scroll { width:38%; right:auto;left:-9%;top:19%; transform:rotate(-9deg);animation:unfold .9s both;transform-origin:top }
+@keyframes unfold { from {scale:1 .1} }
+.pocket { top:40%;right:18%; width:28%;animation:hideRings 1.5s both }
+@keyframes hideRings { 0%,50% {opacity:1} to {opacity:0;translate:-6px 12px;scale:.4} }
+.letter { position:absolute; width:clamp(32px,5.4vh,55px); aspect-ratio:1; display:block; filter:drop-shadow(0 2px 3px #24111b) }
+.letter i { display:block; position:absolute; left:14%;top:1%; width:72%; height:72%; background:#fff1c8; border:1px solid #bd8846; border-radius:50% }
+#tip { position:absolute; left:50%; transform:translate(-50%,-50%); max-width:295px; color:#fff2cf; text-shadow:0 1px 3px #001b23; text-align:center; font-size:clamp(16px,2.31vh,24px); text-wrap:balance; line-height:1.36; font-style:italic }
+#tip>span { display:flex; align-items:center;justify-content:center;gap:8px; color:var(--gold); margin-bottom:5px }
+#tip .icon { width:32px;height:32px;stroke-width:1.6 }
+#tip>span::after,#tip>span::before { content:''; height:1px; width:29%;background:linear-gradient(to right,#ffe2a300,#f1c265) }
+#tip>span::after { transform:scaleX(-1) }
+#intro { position:absolute; top:4%; max-width:27%; width:max-content; white-space:normal; background:linear-gradient(125deg,#fff1ce,#f3d9a1); color:#462322; border-radius:18px; padding:.7em 1em .45em; border:2px solid #ce8f42; box-shadow:0 4px 15px #16101abe,inset 0 0 0 3px #f7eabd,inset 0 0 0 4px #ba824466; font-size:clamp(16px,2.13vh,23px); display:grid; gap:1px; text-align:left }
+#intro.left { right:calc(50% + var(--size)*.65); rotate:-2deg }
+#intro.right { left:calc(50% + var(--size)*.65);rotate:2deg }
+#intro strong { color:#932739;font-family:var(--title) }
+#intro small { display:flex; align-items:center; gap:5px; justify-self:end; color:#815332; font:13px/1.4 Arial,sans-serif }
+#intro .icon { width:14px;height:15px }
+#caption { grid-row:3; text-align:center; font-size:clamp(15px,2.1vh,21px); max-width:84vw; margin:.48em auto 0; text-wrap:balance; line-height:1.23; text-shadow:0 2px 2px #00101e }
+#caption span { display:block }
+#caption small { color:#f8cc7f; display:block; font-size:.86em; margin-top:.15em }
+#caption.edit {color:#ffd996; font-style:italic }
+#caption.result { font-style:italic }
+footer { grid-row:4; margin-top:clamp(10px,2.1vh,22px); display:grid; place-items:center; background:linear-gradient(#ae6b30 0,#e8ba74 2px,#602a23 3px,#260f21 6px,#481725 10px,#27121e 22%,#140f1b 92%,#3e1820); padding:clamp(14px,2.45vh,27px) 2vw max(1.8vh,env(safe-area-inset-bottom)); box-shadow:0 -6px 20px #08091577 }
+#controls { display:flex; gap:clamp(11px,1.5vw,25px); align-items:center;justify-content:center; font-size:clamp(15px,1.35vw,22px); max-width:100% }
+.action,.primary { padding:0 clamp(14px,1.55vw,31px); height:clamp(46px,6.1vh,64px) }
+.action { background:linear-gradient(#4a2831,#321b25 50%,#24111e);border-color:#b48750;box-shadow:inset 0 0 0 2px #301420,inset 0 0 0 3px #dfa65826,0 3px 0 #100a13 }
+.action:disabled { opacity:.56;box-shadow:none }
+.primary {
+  background:linear-gradient(#d95455 0,#be3144 25%,#911730 82%,#6d1627);
+  border:2px solid #efbe63; border-radius:13px;
+  box-shadow:inset 0 0 0 2px #84132b,inset 0 0 0 3px #efae6377,0 3px 0 #642322,0 5px 9px #100a13;
+  padding-inline:clamp(24px,3vw,54px);
+  height:clamp(53px,7.2vh,74px); font:bold 1.3em var(--title);
+  text-shadow:0 2px 2px #5d1222;
+}
+.primary::before,.primary::after { content:''; position:absolute; left:9px; top:calc(50% - 3px); width:6px;height:6px;background:#ffe29c; transform:rotate(45deg) }
+.primary::after {left:auto;right:9px}
+.primary .icon { width:1.2em; height:1.2em;color:#ffdf92 }
+.counter,.verdict { display:flex;align-items:center;gap:.45em;color:var(--gold); white-space:nowrap }
+.counter { padding-right:1.35vw; border-right:1px solid #d8995766 }
+.counter strong { font-size:1.31em; color:#fff4cf }
+.counter i { opacity:.68; font-size:.8em; font-style:normal; font-weight:normal }
+.verdict { font-family:var(--title);font-weight:bold;font-size:1.2em }
+dialog {
+  --ink:#492526;
+  color:var(--ink); width:min(510px,94vw); max-height:91dvh; padding:33px;
+  background:radial-gradient(ellipse at 52% 32%,#fff5d5,#f4d8a2 77%,#d19c63);
+  border:3px solid #c09254;border-radius:16px;
+  box-shadow:0 7px 32px #110b1f,inset 0 0 0 4px #fff0bf,inset 0 0 0 6px #bf8c52;
+}
+dialog::backdrop { background:#07111bc4;backdrop-filter:blur(3px) }
+dialog :focus-visible { outline-color:#a22c33;outline-offset:-1px }
+#close { width:44px; height:44px; position:absolute; top:10px;right:10px; border-radius:50% }
+h2 { text-align:center; font-size:clamp(23px,3.8vh,34px);color:#741f2f;margin:0 10px 16px }
+dialog p+p {margin-top:13px}
+.entry {display:flex;align-items:center;gap:.6em}
+.entry .prop { width:30px; height:30px; flex-shrink:0 }
+.hint { text-align:center; font-size:1.18em }
+.chapters { display:grid;gap:4px }
+.chapters button { justify-content:flex-start; text-align:left; width:100%; padding:0 6px; border:1px solid #b98b56; border-radius:8px; font-weight:bold }
+.chapters b { display:grid;place-items:center;border-radius:50%; width:32px;height:32px; color:#ffeec2;background:#812737 }
+.chapters .icon { margin-left:auto;width:20px }
+.chapters button:disabled { opacity:.52;filter:grayscale(.45) }
+.chapters button[aria-current],.chapters button:enabled:hover { background:#fff4cf }
+#ending { width:min(620px,96vw); text-align:center; padding-bottom:12px; overflow-x:hidden }
+.return { animation:arrive 2.7s both }
+.journey { position:absolute; top:16%; width:73%; animation:depart 2.6s both cubic-bezier(.15,.55,.72,.24) }
+@keyframes depart { from {transform:translateX(-90%)} to {transform:translateX(148%)} }
+@keyframes arrive { 0%,60% { opacity:0;transform:translateY(-10%) } to {opacity:1} }
+.pair,.finalBtns { display:flex; align-items:center;justify-content:center; gap:12px }
+.pair .portrait { width:27%;height:auto }
+.pair .prop { width:12%; height:auto }
+.return p { font-style:italic;font-size:1.1em;margin:.6em auto }
+.return>.prop { width:min(400px,100%);height:auto;margin:0 auto 15px }
+.finalBtns button { color:var(--ivory) }
+#review { text-decoration:underline; margin-top:5px }
+
+.small .guest { font-size:var(--font) }
+.small .ribbon span { padding:0 .37em }
+.small .goal { padding:0 .56em 0 .24em; font-size:var(--font) }
+.small .speech:not(:empty) { padding:0 3px; border-width:1px; gap:2px; font-size:max(10px,calc(var(--font)*.94)) }
+.small .speech>span { gap:1px }
+.small .speech .prop { width:1.26em;height:1.26em }
+.small .letter { width:32px }
+
+.guest { min-height:0 }
+.guest:after { position:absolute; content:''; width:max(44px,100%);height:max(44px,100%); inset:auto; }
+#stage.sideways .guest .ribbon, #stage.sideways .guest .speech { position:absolute; left:100%; top:53%; margin:0; transform-origin:left center; font: bold 10px "Times New Roman",serif }
+#stage.sideways .guest.leftSide .ribbon,#stage.sideways .guest.leftSide .speech { left:auto;right:100%;transform-origin:right center }
+#stage.sideways .guest .speech { top:auto;bottom:51% }
+#stage.sideways .ribbon span { height:var(--label);padding-inline:3px;min-width:0 }
+#stage.sideways .ribbon::before,#stage.sideways .speech::after { display:none }
+#stage.sideways .goal { margin-top:1px }
+#stage.sideways .letter { width:23px }
+main[data-mode=edit] #stage.sideways .guest .ribbon {top:36%}
+@media(min-width:756px) and (max-width:900px){
+  main header { grid-template-columns:125px minmax(0,1fr) 125px }
+  header #scenes {font-size:14px; padding-inline:6px; gap:4px}
+  .counter {font-size:14px}
+}
+@media(max-width:800px){
+  main[data-scene="7"] :is([data-seat="G"],[data-seat="H"]) .ribbon { scale:.91 1 }
+  main[data-scene="7"] [data-seat="G"] .speech { translate:-9px 0 }
+  main[data-scene="7"] [data-seat="H"] .speech { translate:9px 0 }
+}
+@media(max-width:389px){
+  #controls .action {padding-inline:4px}
+  #controls .primary {padding-inline:7px}
+}
+@media(max-width:350px){
+  #controls :is(.verdict,.counter) {left:calc(50% + 6px);max-width:81px;font-size:12px}
+  #controls .counter {gap:3px}
+  main[data-scene="7"] :is([data-seat="G"],[data-seat="H"]) .ribbon { scale:.8 1 }
+  #stage .speech:not(:empty) { scale:.85 1 }
+  #stage .goal {font-size:10px}
+  #heading h1 {font-size:20px}
+  #scenes .icon:last-child {width:12px}
+}
+@media(min-width:551px) and (max-width:800px) {
+  #stage:not(.sideways) .guest { font-family:"Times New Roman",serif }
+  #stage .ribbon::before { display:none }
+}
+@media(max-height:500px) and (min-width:560px){
+  #stage { width:96vw }
+  #scenery .wing { width:24vw }
+  .wing>svg+svg {display:none}
+  #caption {font-size:12px}
+  footer #controls {gap:6px}
+  footer #controls>* { font-size:14px; }
+  footer #controls button { min-height:44px }
+  footer #controls .primary {padding-inline:20px}
+  #stage.sideways .guest .speech,#stage.sideways .guest .ribbon {scale:.88 1}
+}
+.small .ribbon::before { width:calc(100% + .9em) }
+.tight .ribbon span { border-width:1px; border-radius:3px }
+@media(max-width:1180px){
+  #scenes { padding:0 10px; height:45px;gap:6px }
+  nav{ gap:6px }
+  .disc { width:44px;height:44px }
+  .action { padding-inline:12px;gap:6px }
+  #controls { font-size:16px;gap:12px }
+  header { grid-template-columns:1fr minmax(auto,65%) 1fr; padding-inline:2vw }
+  #mission { font-size:16px }
+  h1 { font-size:clamp(28px,min(4.5vh,4.1vw),42px) }
+}
+@media(max-width:990px){
+  #controls { gap:9px; font-size:15px }
+  .action { padding-inline:10px }
+  .action .icon { width:20px }
+  #undo.action span,#reset span,#scenes .icon:first-child { display:none }
+  #undo.action,#reset { width:46px }
+  #stage { width:92% }
+  #scenery .wing { width:28% }
+  .wing>svg+svg { left:-2% }
+  .ribbon span { padding-inline:.42em }
+}
+@media(max-width:755px){
+  header { grid-template-columns:1fr 1fr; padding:9px 3% 6px; gap:6px; background:linear-gradient(#0b101b77,transparent) }
+  #heading {grid-column:1/-1;grid-row:2; width:100%}
+  nav { grid-row:1;grid-column:2;gap:8px }
+  #mission {font-size:clamp(14px,3.8vw,16px); margin-top:4px; max-width:540px }
+  #scenes { font-size:15px;height:44px; padding-inline:10px }
+  #scenes,.disc { background:linear-gradient(#253f3e,#0a1c24) }
+  .brass { border-width:1px }
+  h1 { font-size:clamp(23px,min(6.6vw,4.4vh),32px); gap:8px }
+  .sprig { width:12vw; }
+  #scenery .wing { width:22%; }
+  .wing>svg+svg { display:none }
+  #stage { width:97% }
+  .counter,.verdict { position:fixed;top:calc(9px + env(safe-area-inset-top));left:calc(50% + 15px);transform:translateX(-50%); height:44px; border:0;padding:0;gap:4px; font-size:15px; color:#ffe09f }
+  .counter .icon,.verdict .icon { display:none }
+  .verdict { font-size:clamp(11px,3.3vw,16px); white-space:normal; text-align:center; line-height:1.03; max-width:29vw }
+  #caption { max-width:94vw; font-size:clamp(14px,3.8vw,17px); margin:9px auto 0 }
+  #caption small { font-size:13px }
+  #caption:is(.play,.pause) { min-height:2.46em }
+  #intro { font-size:clamp(13px,3.5vw,16px); padding:10px; border-width:1px; line-height:1.24; max-width:33%; border-radius:12px; top:1% }
+  #intro.left { right:calc(50% + var(--size)*.52) }
+  #intro.right { left:calc(50% + var(--size)*.52) }
+  #intro small { font-size:11px;gap:2px; margin-top:4px }
+  footer { margin-top:12px; padding:15px 4px max(11px,env(safe-area-inset-bottom)) }
+  #controls { width:100%; gap:clamp(5px,1.8vw,12px); font-size:clamp(12px,3.25vw,15px) }
+  .action,.primary { border-width:1px; height:52px; border-radius:9px }
+  .action { flex-direction:column; gap:1px; padding:0 clamp(5px,1.88vw,14px); min-width:44px }
+  .primary { padding:0 clamp(10px,3.1vw,22px); gap:4px; font-size:clamp(16px,4.5vw,22px); flex-grow:1; max-width:194px; height:55px }
+  .primary::after,.primary::before {display:none}
+  #undo.action,#reset { width:44px }
+  dialog { padding:31px 19px 22px; font-size:15px }
+  .chapters button { font-size:14px }
+  .finalBtns { gap:8px }
+  .finalBtns .action { flex-direction:row; padding-inline:12px; gap:6px; font-size:14px }
+  #ending { padding-inline:15px }
+  #ending .return p { font-size:16px }
+}
+@media(max-width:550px){
+  #scenery .wing { width:17%; opacity:.84 }
+  .wing>svg:first-child { height:54%; mask-image:linear-gradient(black 42%,transparent 100%) }
+  .dust {opacity:.55}
+  .wall { background-size:80px }
+  #threads .gap { stroke-width:5 }
+  #threads .silk { stroke-width:1.7 }
+  #threads .active .silk, #threads .lit .silk {stroke-width:2.5}
+  .guest { --name:min(1.03 * var(--size),8em) }
+  .ribbon span { border-radius:4px; border-width:1px }
+  main:not([data-scene="1"]) .guest { --name:min(var(--size),7em) }
+  main:not([data-scene="1"]) .ribbon::before { display:none }
+  main:not([data-scene="1"]) .small :is(.ribbon span,.goal) {padding-inline:3px}
+  main:not([data-scene="1"]) .small .goal { gap:1px; border-width:1px }
+  main:not([data-scene="1"]) .goal .prop { width:1.47em;height:1.47em }
+  .small .speech:not(:empty) { padding-inline:2px; border-radius:6px; font-family:"Times New Roman",serif }
+  .small .seal { right:0; font-size:1.13em }
+  main:not([data-scene="1"]) .guest { font-family:"Times New Roman",serif }
+  .small .guest .ribbon { font-size:1.04em }
+  .small .guest .goal { max-width:24vw }
+  .small .scroll { left:-4% }
+}
+@media(max-width:369px){
+  #controls {gap:4px}
+  .primary {font-size:16px; padding-inline:6px}
+  .primary .icon { display:none }
+  .action {padding-inline:4px}
+  .counter {font-size:13px}
+  #scenes { font-size:14px; padding:0 7px }
+  .finalBtns .action { font-size:13px }
+}
+@media(max-height:760px){
+  header { padding-block:8px 6px }
+  #mission { margin-top:3px }
+  #caption {font-size:15px; margin-top:5px}
+  footer { margin-top:9px; padding-block:13px max(8px,env(safe-area-inset-bottom)) }
+  .primary,.action {height:46px}
+  .action {font-size:inherit}
+}
+@media(max-height:640px){
+  h1 { font-size:23px }
+  header { padding-block:4px;gap:2px }
+  #mission,#caption {font-size:13px}
+  #caption small { font-size:12px }
+  footer { margin-top:5px; padding-block:8px max(4px,env(safe-area-inset-bottom)) }
+  #intro {top:2%; font-size:12px}
+  .counter,.verdict { top:calc(4px + env(safe-area-inset-top)) }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after { animation-duration:.001ms!important;transition:none!important;animation-delay:0s!important;animation-iteration-count:1!important }
+  .journey { animation:none; width:24%; top:13px; left:3% }
+  .fan .prop+.prop { display:none }
+}
+.guest.speaker .ribbon span { box-shadow:inset 0 0 0 1px #fff3cd99,0 0 10px #ffc14ab8 }
+.guest.speaker .goal:after { content:''; position:absolute; bottom:-6px; width:8px; height:8px; background:#f7d892; transform:rotate(45deg);border-bottom:1px solid #bc8443;border-right:1px solid #bc8443 }
+#caption.result { translate:var(--offset,0) 0 }
+#caption.result:has(+footer .verdict) { margin-top:max(10px,.52em) }
+#stage.sideways .guest.listener .ribbon {top:calc(var(--size) * .53)}
+#stage.sideways .guest.listener .speech {bottom:calc(100% - var(--size) * .48)}
+#stage.sideways .guest .ribbon {translate:0 -1px}
+#stage.sideways .guest .seal {font-size:9px}
+#stage.sideways .guest .scroll {left:4%}
+
+</style>
+</head>
+<body>
+  <div id="scenery" aria-hidden="true"></div>
+  <main>
+    <header>
+      <button id="scenes" class="brass" aria-haspopup="dialog"></button>
+      <div id="heading">
+        <h1></h1>
+        <p id="mission"></p>
+      </div>
+      <nav aria-label="Настройки и правила">
+        <button id="audio" class="brass disc"></button>
+        <button id="rules" class="brass disc" aria-haspopup="dialog" aria-label="Правила игры" title="Правила игры">?</button>
+      </nav>
+    </header>
+    <section id="stage" aria-label="Гости и нити шёпота">
+      <svg id="threads" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+      <div id="cast"></div>
+      <div id="letters" aria-hidden="true"></div>
+      <div id="tip"></div>
+      <button id="intro" hidden></button>
+    </section>
+    <aside id="caption" aria-live="polite"></aside>
+    <footer><div id="controls"></div></footer>
+    <output id="announce" class="sr" aria-live="polite"></output>
+  </main>
+  <dialog id="book" aria-labelledby="bookTitle"></dialog>
+  <dialog id="ending" aria-label="К десерту"></dialog>
+  <script>
+// levels.js
+globalThis.LEVELS = [
+  {
+    "id": 1, "title": "Первый тост",
+    "rows": ["s","AB","klg"], "x": [[50],[28,72],[16,50,84]],
+    "links": {"s":"AB","A":"kl","B":"lg"},
+    "start": "J.", "goal": "W*E", "limit": 1,
+    "people": ["Король","Лакей","Жених"],
+    "mission": "Пусть король начнёт тост, а жених идёт за каретой. Что услышит лакей, неважно.",
+    "hint": "Кто шепчет прямо на ухо жениху?",
+    "line": "Король. «Дорогие гости! Для начала коротко об истории моего рода»."
+  },
+  {
+    "id": 2, "title": "Две версии для летописи",
+    "rows": ["s","AB","CDE","klrg"], "x": [[50],[28,72],[16,50,84],[11,37,63,89]],
+    "links": {"s":"AB","A":"CD","B":"DE","C":"kl","D":"lr","E":"rg"},
+    "start": "J....", "goal": "WWXE", "limit": 1,
+    "people": ["Король","Портной","Летописец","Жених"],
+    "mission": "Портной нужен здесь с парадным камзолом. А летописец пусть сомневается, что именно записать.",
+    "hint": "Летописец должен услышать обе версии в один такт. Кто шепчет и ему, и жениху?",
+    "line": "Летописец. «Записал обе версии. Получился роман»."
+  },
+  {
+    "id": 3, "title": "Карета на двоих",
+    "rows": ["s","AB","CDE","klrg"], "x": [[50],[28,72],[16,50,84],[11,37,63,89]],
+    "links": {"s":"AB","A":"CD","B":"DE","C":"kl","D":"lr","E":"rg"},
+    "start": "....J", "goal": "WWEE", "limit": 1,
+    "people": ["Король","Скрипач","Кучер","Жених"],
+    "mission": "Скрипачу пора играть марш, кучеру пора запрягать. Им нужны разные сигналы.",
+    "hint": "Кто шепчет сразу и скрипачу, и кучеру? Как заставить этого гостя замолчать?",
+    "line": "Кучер. «До часовни? Тогда без оркестра. Лошади знают эту мелодию»."
+  },
+  {
+    "id": 4, "title": "Секунду, я договорю",
+    "rows": ["s","AB","CDE","klg"], "x": [[50],[28,72],[16,55,84],[16,50,84]],
+    "links": {"s":"AB","A":"CD","B":"DE","C":"kl","D":"lg","E":"lg"},
+    "start": ".JC..", "goal": "WWE", "limit": 1,
+    "people": ["Король","Тётушка","Жених"],
+    "mission": "Тётушка верит первому слову. Сделай так, чтобы новость о побеге дошла до неё слишком поздно.",
+    "hint": "Проследи, откуда тётушке шепчут про побег. На этом пути нужна пауза.",
+    "line": "Тётушка. «Какой ещё побег? Мне уже сказали, что свадьба»."
+  },
+  {
+    "id": 5, "title": "Чёрный ход",
+    "rows": ["s","AB","CDE","klrg"], "x": [[50],[28,72],[16,50,84],[11,37,63,89]],
+    "links": {"s":"AB","A":"CD","B":"DE","C":"kl","D":"lr","E":"rg"},
+    "start": "..C.J", "goal": "WEEE", "limit": 2,
+    "people": ["Король","Конюх","Кучер","Жених"],
+    "mission": "Карету нужно подать к чёрному ходу. Пусть из четверых только король ждёт церемонию во дворце.",
+    "hint": "Пусть «Свадьба» доберётся до середины зала позже «Побега». Король по-прежнему должен услышать только «Свадьбу».",
+    "line": "Конюх. «Впервые вижу, чтобы жених сбегал вместе с невестой»."
+  },
+  {
+    "id": 6, "title": "Два колпака",
+    "rows": ["s","AB","CDE","klrg"], "x": [[50],[28,72],[16,50,84],[11,37,63,89]],
+    "links": {"s":"AB","A":"CD","B":"DE","C":"kl","D":"lr","E":"rg"},
+    "start": "J..J.", "goal": "WWWW", "limit": 1,
+    "people": ["Король","Тётушка","Портной","Летописец"],
+    "mission": "На бал явился второй шут. Пока открывают ворота, все четверо в зале должны ждать церемонию.",
+    "hint": "Что станет со «Свадьбой», если её по очереди передадут два шута?",
+    "line": "Король. «Я вычеркнул отступление о репе. Хотя жаль»."
+  },
+  {
+    "id": 7, "title": "Громче, маэстро!",
+    "rows": ["s","AB","CDE","FGHI","klrg"], "x": [[50],[28,72],[16,50,84],[10,40,60,90],[11,37,63,89]],
+    "links": {"s":"AB","A":"CD","B":"DE","C":"FG","D":"GH","E":"HI","F":"kl","G":"lr","H":"lr","I":"rg"},
+    "start": "CJ.......", "goal": "WWEE", "limit": 2,
+    "people": ["Король","Скрипач","Кучер","Жених"],
+    "mission": "Скрипач заглушит стук колёс свадебным маршем. Кучер ждёт сигнала к отъезду.",
+    "hint": "Двое в центре переднего ряда говорят и скрипачу, и кучеру. Один должен замолчать, другой опоздать.",
+    "line": "Скрипач. «Государь, на какой странице мне менять тональность?»"
+  },
+  {
+    "id": 8, "title": "До конца тоста",
+    "rows": ["s","AB","CDE","FGHI","klrg"], "x": [[50],[28,72],[16,50,84],[10,33,60,90],[11,37,63,89]],
+    "links": {"s":"AB","A":"CD","B":"DE","C":"FG","D":"GH","E":"HI","F":"kl","G":"kl","H":"lr","I":"rg"},
+    "start": "J.C..J...", "goal": "WWWE", "limit": 3,
+    "people": ["Король","Летописец","Тётушка","Жених"],
+    "mission": "Последний сигнал. Из четырёх адресатов только жених должен услышать про побег.",
+    "hint": "Крайний справа шепчет и жениху, и тётушке. Кто успеет раньше сказать ей про свадьбу?",
+    "line": "Король. «Я ещё на слове “дорогие”. А молодые где?» Шут. «Они уже на слове “да”, ваше величество»."
+  }
+];
+
+</script>
+  <script>
+// wave.js
+// Одна хронология для показа, пошаговой игры и разбора «Кто сказал?».
+globalThis.Wave = (() => {
+  "use strict";
+
+  function simulate(level, roles = level.start) {
+    const movable = level.rows.slice(1, -1).join("");
+    const audience = level.rows[level.rows.length - 1];
+    if (roles.length !== movable.length || /[^.JC]/.test(roles)) {
+      throw new Error("Проверьте число гостей и их роли");
+    }
+
+    const seats = {};
+    for (const id of level.rows.join("")) {
+      const role = id === "s" ? "s" : roles[movable.indexOf(id)] ?? null;
+      seats[id] = {
+        role, heard: "-", said: "-", time: null, sendTime: null,
+        sources: [], late: []
+      };
+    }
+
+    const ticks = [];
+    function tick(t) {
+      while (ticks.length <= t) {
+        ticks.push({ t: ticks.length, arrivals: [], departures: [], decisions: [] });
+      }
+      return ticks[t];
+    }
+
+    function decide(id, word, t, sources) {
+      const seat = seats[id];
+      seat.heard = word;
+      seat.time = t;
+      seat.sources = sources;
+      tick(t).decisions.push(id);
+      if (word === "X" || seat.role === null) return;
+
+      seat.said = seat.role === "J" ? (word === "W" ? "E" : "W") : word;
+      seat.sendTime = t + (seat.role === "C" ? 1 : 0);
+      for (const to of level.links[id]) {
+        const msg = { from: id, to, word: seat.said, t: seat.sendTime + 1, late: false };
+        // Одна и та же записка видна при отправке и при получении.
+        tick(seat.sendTime).departures.push(msg);
+        tick(msg.t).arrivals.push(msg);
+      }
+    }
+
+    decide("s", "W", 0, []);
+    // Новые отправки расширяют шкалу, сохраняя пустые такты между событиями.
+    for (let t = 1; t < ticks.length; t++) {
+      const groups = new Map();
+      for (const msg of ticks[t].arrivals) {
+        if (!groups.has(msg.to)) groups.set(msg.to, []);
+        groups.get(msg.to).push(msg);
+      }
+      for (const [id, messages] of groups) {
+        if (seats[id].time !== null) {
+          for (const msg of messages) msg.late = true;
+          seats[id].late.push(...messages);
+          continue;
+        }
+        const word = messages[0].word;
+        const conflict = messages.some(msg => msg.word !== word);
+        decide(id, conflict ? "X" : word, t, messages);
+      }
+    }
+
+    const outcome = Array.from(audience, id => seats[id].heard).join("");
+    const matches = Array.from(level.goal, (goal, i) => goal === "*" || goal === outcome[i]);
+    return { level, roles, ticks, seats, outcome, matches, win: matches.every(Boolean) };
+  }
+
+  function trace(result, id) {
+    const { seats, level } = result;
+    const active = new Set(), late = new Set(), blocked = new Set();
+    const stops = new Set(), visited = new Map();
+
+    function visit(to, delayed) {
+      // Общая часть двух путей остаётся яркой, даже если опоздавший найден первым.
+      if (visited.has(to) && (delayed || !visited.get(to))) return;
+      visited.set(to, delayed);
+      const seat = seats[to];
+      if (seat.heard === "-") {
+        // У отсутствующей вести нет записи. Идём по нитям до места молчания.
+        for (const [from, destinations] of Object.entries(level.links)) {
+          if (!destinations.includes(to)) continue;
+          blocked.add(from + to);
+          visit(from, false);
+        }
+        return;
+      }
+      if (seat.heard === "X") stops.add(to);
+      for (const msg of [...seat.sources, ...seat.late]) {
+        const faded = delayed || msg.late;
+        (faded ? late : active).add(msg.from + to);
+        visit(msg.from, faded);
+      }
+    }
+
+    visit(id, false);
+    for (const edge of active) late.delete(edge);
+    return {
+      active: [...active], late: [...late], blocked: [...blocked],
+      seats: [...visited.keys()], stops: [...stops]
+    };
+  }
+
+  return { simulate, trace };
+})();
+
+</script>
+  <script>
+// portraits.js
+(() => {
+  // Each portrait is a tiny cut-paper puppet. All coordinates use the same seat anchor.
+  'use strict';
+  const style = document.createElement('style');
+  style.textContent = `
+    .portrait .p-smile, .portrait .p-hush, .portrait .p-startled, .portrait .p-asleep { display:none }
+    :is(.wedding,.escape,.doubt,.silent) .portrait .p-idle { display:none }
+    .wedding .portrait .p-smile, .escape .portrait .p-hush,
+    .doubt .portrait .p-startled, .silent .portrait .p-asleep { display:inline }
+    .portrait .p-head, .portrait .p-wig, .portrait .p-crown {
+      transform-origin:60px 75px;
+      transition:transform .32s cubic-bezier(.15,.83,.31,1.3)
+    }
+    .portrait .p-wig, .portrait .p-crown { transform-origin:60px 35px }
+    .wedding .portrait .p-head { transform:translateY(1px) rotate(4deg) }
+    .escape .portrait .p-head { transform:translate(-1px,4px) rotate(-8deg) }
+    .doubt .portrait .p-head { transform:translateY(2px) rotate(7deg) }
+    .silent .portrait .p-head { transform:translateY(3px) rotate(-5deg) }
+    .flipped .portrait .p-jester { transform:translate(1px,1px) scaleX(-1) rotate(-6deg) }
+    .bow .portrait .p-chamberlain { transform:translate(3px,10px) rotate(16deg) scaleY(.83) }
+    .bow .portrait .p-wig { transform:translate(6px,3px) rotate(16deg) }
+    .bow .portrait .p-gesture { visibility:hidden }
+    .royal .portrait .p-crown { transform:translate(-3px,15px) rotate(-13deg) }
+    @media(prefers-reduced-motion:reduce) {
+      .portrait .p-head,.portrait .p-wig,.portrait .p-crown { transition:none }
+    }`;
+  document.head.append(style);
+
+  const ink = '#431f29', white = '#fff6db', line = '#8c473c', dark = '#301e2b';
+  const gold = 'url(#@gold)', paper = 'url(#@paper)', skin = 'url(#@skin)';
+  const hair = 'url(#@hair)', suit = 'url(#@suit)', red = 'url(#@ruby)';
+  const g = (content, attrs='') => `<g ${attrs}>${content}</g>`;
+  const group = (name,content) => g(content,`class="p-${name}"`);
+  const move = (transform,content) => g(content,`transform="${transform}"`);
+  const mirror = content => content + move('translate(120 0) scale(-1 1)',content);
+  const paint = (fill, width=1.8, stroke=ink) => `fill="${fill}" stroke="${width ? stroke : 'none'}" stroke-width="${width}"`;
+  const path = (d,fill,width,stroke) => `<path d="${d}" ${paint(fill,width,stroke)}/>`;
+  const cut = (d,fill,width=2) => path(d,fill,width+2.6,'#ffe9b7') + path(d,fill,width);
+  const linework = (d,color=ink,width=1.8) => path(d,'none',width,color);
+  const dot = (x,y,r,fill,width=0,stroke=ink,ry=r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry}" ${paint(fill,width,stroke)}/>`;
+  const gem = (x,y,r,fill=gold) => dot(x,y,r,fill,1.2) + dot(x-r*.32,y-r*.35,r*.26,white);
+  const fourPoint = (x,y,r,fill=white) => path(`M${x} ${y-r}q0 ${r} ${r} ${r}q-${r} 0 -${r} ${r}q0 -${r} -${r} -${r}q${r} 0 ${r} -${r}`,fill,0);
+  const stops = colors => colors.map((color,i)=>`<stop offset="${100*i/(colors.length-1)}%" stop-color="${color}"/>`).join('');
+  const gradient = (name,colors,x=0) => `<linearGradient id="@${name}" x2="${x}" y2="1">${stops(colors)}</linearGradient>`;
+  const colors = {
+    ruby:['#ff9961','#e33443','#791836'], wine:['#b44966','#88213d','#510f2d'],
+    pearl:['#fffff8','#f4e3c2','#c6a480'], ash:['#fff9e2','#d5d9d3','#8596ad'],
+    black:['#71414a','#432535','#251430'], copper:['#ec8644','#ae3a25','#6b1f26'],
+    brown:['#a7592c','#6a3027','#381831'], flax:['#fff0a5','#edb441','#c15826'],
+    lilac:['#fbe3f8','#c0a3cd','#81629a'], navy:['#5c8bb7','#325489','#162441'],
+    green:['#9cb66c','#46775b','#244550'], teal:['#67e2c6','#159796','#11516e'],
+    purple:['#bb77cb','#764287','#412455'], saffron:['#ffda74','#eb8233','#932135']
+  };
+  function defs({coat,wig,tan}) {
+    return `<defs>${gradient('gold',['#fff5b4','#ffc548','#f28c2d','#ffe683','#af531c'],.25)}
+      ${gradient('paper',colors.pearl,.3)}${gradient('ruby',colors.ruby,.2)}
+      ${gradient('hair',colors[wig],.2)}${gradient('suit',colors[coat],.35)}
+      <radialGradient id="@skin" cx=".35" cy=".35" r=".72">${stops(tan ? ['#ffc586','#df8251','#a14637'] : ['#fff0bf','#ffc79b','#de7960'])}</radialGradient>
+      </defs>`;
+  }
+
+  const chair = cut('M13 105V64Q7 55 18 49C30 43 23 22 48 28L60 23L72 28C97 22 90 43 102 49Q113 55 107 64V105Z',gold)
+    + path('M18 106V60C27 56 26 28 45 34L60 24L75 34C94 28 93 56 102 60V106Z','#6e1531',1.8)
+    + mirror(
+      linework('M18 78L32 62M18 72L35 89M19 97L33 84','#bc4b4b',1.4)
+      + cut('M11 96C14 79 -1 68 9 59Q16 52 22 62Q25 70 17 70Q12 67 16 63Q9 64 16 77L22 95Z',gold)
+      + cut('M13 60Q1 55 13 41Q25 55 13 60Z',gold,1.7)
+      + dot(13,52,2.4,'#a83642',1)
+      + linework('M12 72L16 89M25 42Q28 30 39 31',white,1.3)
+    );
+  const rail = mirror(
+    cut('M10 109L6 95Q4 84 15 84C26 84 26 96 20 97L25 109Z',gold)
+    + path('M16 91Q19 94 15 95C7 95 8 85 17 87Q24 89 21 94','none',1.6,'#7f361f')
+    + gem(15,102,3,red)
+  ) + cut('M8 107Q60 113 112 107L109 115Q60 120 11 115Z',gold,1.6)
+    + linework('M16 110Q60 114 104 110',white,1);
+
+  function clothes({coat,bride,ruff,king}) {
+    const body = path('M18 109Q18 89 39 84L53 79H68L83 84Q104 90 102 109Q60 115 18 109Z',suit,2.4)
+    + mirror(g(path('M23 104Q24 91 39 88L41 95Z','#fff6bd',0), 'opacity=".32"')
+      + linework('M31 108Q31 101 36 96',ink,1.4)
+      + path('M40 82L58 111L52 111L37 96L41 94L33 90Z',gold,1.3)
+      + gem(42,103,2.2));
+    if (bride) return body + mirror(path('M16 108Q14 88 30 87Q29 79 42 79L60 102Q47 107 42 110Z',paper)
+      + linework('M23 104Q22 96 29 92M29 105L33 95','#bf8770',1.4))
+      + path('M39 79Q42 95 60 101Q78 95 81 79Z',skin,1.5)
+      + Array.from({length:11},(_,i)=>dot(40+i*4,84+12*Math.sin(i/10*Math.PI),2.3,white,1,'#975745')).join('')
+      + gem(60,102,5,'#2cb5ad');
+    const tie = path('M43 77L55 108H66L77 77Z',paper)
+      + mirror(path('M60 90Q39 83 46 99L60 94Z',coat==='ruby' ? gold:red,1.2))
+      + gem(60,93,3.8);
+    const collar = ruff
+      ? path('M20 73Q20 86 31 84Q29 96 43 91Q43 102 55 97Q61 106 68 97Q79 101 79 91Q93 95 90 84Q98 88 101 73Q60 86 20 73Z',paper)
+        + mirror(linework('M30 78L34 85M40 82L46 92M52 85L57 96','#ab7062',1.8))
+        + gem(61,101,5,red)
+      : mirror(path('M34 79L50 94L60 83Z',paper,1.5));
+    const mantle = king ? mirror(
+      path('M17 99Q25 81 48 84L56 111H44Q44 94 17 99',paper)
+      + path('M27 92L30 87L32 92M38 94L40 89L43 94M45 101L48 96L50 101',dark,0)
+    ) : '';
+    return body + tie + collar + mantle;
+  }
+
+  const profiles = {
+    'Невеста':    {coat:'pearl',wig:'copper',bride:true, woman:true, shape:'heart',look:1},
+    'Шут':        {coat:'teal',wig:'brown',ruff:true,jester:true, shape:'heart', nose:'point',look:1},
+    'Придворный': {coat:'teal',wig:'ash',court:true, shape:'long',nose:'hook',stache:'fine',look:-1},
+    'Камергер':   {coat:'purple',wig:'pearl',ruff:true,chamber:true, shape:'pear', nose:'ball',look:-1},
+    'Король':     {coat:'ruby',wig:'pearl',king:true,shape:'pear',nose:'ball',stache:'big',look:1},
+    'Лакей':      {coat:'navy',wig:'flax',foot:true,shape:'round',look:1},
+    'Жених':      {coat:'navy',wig:'black',groom:true, shape:'heart',look:-1},
+    'Портной':    {coat:'green',wig:'brown',tailor:true,shape:'long',nose:'point',stache:'fine',look:-1},
+    'Летописец':  {coat:'wine',wig:'ash',scribe:true,shape:'long',nose:'hook',look:-1},
+    'Скрипач':    {coat:'black',wig:'brown',music:true,shape:'heart',nose:'point',look:1},
+    'Кучер':      {coat:'green',wig:'copper',coach:true,tan:true,shape:'pear',nose:'ball',stache:'big',look:1},
+    'Тётушка':    {coat:'purple',wig:'lilac',aunt:true,woman:true,shape:'pear',look:-1},
+    'Конюх':      {coat:'saffron',wig:'flax',stable:true,tan:true,shape:'round',look:-1}
+  };
+  const faces = {
+    heart:'M31 52Q31 22 60 22Q89 22 89 52C89 73 68 85 60 85C52 85 31 73 31 52Z',
+    round:'M31 49Q32 26 60 26Q88 26 89 49C96 70 82 84 60 84C38 84 24 70 31 49Z',
+    pear:'M33 53Q33 28 60 28Q87 28 87 53C107 75 78 87 60 87C42 87 13 75 33 53Z',
+    long:'M35 51Q36 23 60 24Q84 23 85 51C84 77 74 87 60 87C46 87 36 77 35 51Z'
+  };
+  function face(p) {
+    return mirror(path('M38 52C23 43 20 67 37 66Z',skin,1.9)
+      + linework('M29 56Q32 54 34 61',line,1.5)
+      + (p.woman ? gem(29,69,4.2) + gem(28,74,3.8,white) : ''))
+      + path(faces[p.shape],skin,2.1)
+      + mirror(g(dot(41,63,7.3,'#ea6451',0,null,4.4)
+        + linework('M37 62L36 64M41 62L40 64M45 62L44 64','#fff4ba',1.2), 'opacity=".64"'))
+      + (p.stable || p.foot ? mirror(dot(39,61,1,line)+dot(45,64,1.1,line)+dot(48,60,.85,line)) : '')
+      + (p.woman || p.court ? dot(79,67,1.45,ink):'');
+  }
+  function nose(p) {
+    if(p.nose==='ball') return path('M60 53C57 57 49 55 49 63C49 71 71 71 71 63Q71 57 66 57','#f68863',1.7,line)
+      + dot(56,60,2.5,'#ffd9a1',0,null,1.6);
+    if(p.nose==='hook') return path('M59 52C56 56 46 64 54 67Q62 71 65 64','#ffaf7c',1.7,line)
+      + dot(54,63,1.6,white);
+    if(p.nose==='point') return path('M59 54Q61 59 71 61Q65 67 59 65','#f99765',1.8,line)
+      + linework('M64 61L66 62','#ffdda3',1.3);
+    return path('M60 56Q57 61 54 62Q58 67 63 63','#ff9c73',1.6,line);
+  }
+  function eyes(p,feeling) {
+    const shocked = feeling==='startled', sly = feeling==='hush';
+    if (feeling==='asleep') return mirror(linework('M40 54Q47 60 54 54',dark,2.7)+linework('M41 46Q46 44 52 46',ink,2));
+    if (feeling==='smile') {
+      const closed = linework('M40 55Q47 45 54 54',dark,3.5)+linework('M40 44Q46 40 51 42',ink,2.4);
+      if (p.bride || p.groom || p.jester) {
+        const wink = closed + dot(72,54,8.1,white,1.8,ink,7.4)
+          + dot(74,54,5.1,dark,0,null,6.1) + dot(73,52,1.6,white)
+          + linework('M65 43Q71 39 80 46',ink,2.8)
+          + (p.bride ? linework('M68 48Q74 45 82 48M79 47L81 44M39 54L41 55',dark,2.4):'');
+        return p.groom ? move('translate(120 0) scale(-1 1)',wink) : wink;
+      }
+      return mirror(closed);
+    }
+    let out='';
+    for (let side of [-1,1]) {
+      const left = side<0, x=60+side*12, y=54, offset=shocked ? 0 : p.look*(sly?3:2);
+      const iris = shocked?2.2:p.woman?5:4.15;
+      const brow = shocked ? 'M40 43Q44 38 53 40' : sly ? 'M40 43L53 47'
+        : p.foot || p.groom || p.stable ? 'M40 45Q45 40 52 42'
+        : p.woman ? 'M39 45Q43 40 53 44'
+        : 'M39 44Q45 42 54 46';
+      const lashes = p.woman && !sly ? linework('M39 49Q44 46 52 49M43 49L40 46',dark,2.4):'';
+      const eyebrow = move(`translate(0 ${left?0:p.jester||p.court||p.coach||p.groom? -3 :1})`,
+        linework(brow,p.king || p.chamber ? '#88554d' : ink, p.king || p.jester || p.coach || p.chamber ? 3.9 : 2.45));
+      const lid = !shocked && (sly || (p.king && left) || p.chamber || p.tailor || p.court && left)
+        ? path('M39 53Q38 44 49 44Q56 44 57 54L39 50Z',p.tan?'#e98e55':'#fdb482',0)
+          + linework('M39 50L56 54',dark,2.4) : '';
+      out += dot(x,y,shocked?9:7.7,white,1.5,ink,shocked?9.8:p.woman?7.4:6.7)
+        + dot(x+offset,y+.35,iris,dark,0,null,iris*1.22)
+        + (shocked ? '' : dot(x+offset-1,y-1.6,1.36,'#fff'))
+        + (left ? lid + eyebrow + lashes : move('translate(120 0) scale(-1 1)', lid + eyebrow + lashes))
+        + (lid ? dot(x+offset-1,y+.9,1.15,'#fff'):'');
+    }
+    return out;
+  }
+  function expression(p) {
+    const lips = p.jester ? path('M47 66Q57 74 76 65Q59 87 47 66Z',white,2)
+      : p.aunt ? path('M55 71L59 69L62 70L66 69Q61 79 55 71Z','#ac2546',1.3)
+      : p.woman ? path('M51 69Q57 72 68 68Q60 79 51 69Z','#df3a4b',1.6)
+      : p.foot || p.chamber ? dot(61,74,3,ink,0,null,3.8)
+      : p.stache ? linework('M55 76Q62 78 65 75',ink,2)
+      : linework('M52 70Q60 76 69 68M68 67L71 69',ink,2.4);
+    const smile = path('M49 70Q60 74 71 70C69 82 51 82 49 70Z',dark,1.5)
+      + path('M51 71Q61 73 69 71L68 74H53Z',white,0) + dot(60,77,4.2,'#ef7867',0,null,1.3);
+    const variants = {
+      idle:lips, smile,
+      startled:dot(61,74,5.5,dark,0,null,6.6)+dot(61,77,3.2,'#f77e74',0,null,2.2),
+      hush:linework('M52 73Q62 75 69 69M68 68L71 71',ink,2.65),
+      asleep:linework('M54 74H66',ink,2.2)
+    };
+    return Object.entries(variants).map(([mood,mouth])=>group(mood,eyes(p,mood)+mouth)).join('')
+      + (p.stache ? mirror(p.stache==='big'
+        ? path('M60 65Q53 59 42 67Q35 72 31 63C26 72 37 79 48 76Q55 75 60 69Z',hair,1.8)
+          + linework('M34 70Q42 75 53 67',white,1.2)
+        : path('M60 67Q55 64 47 69Q40 73 39 66C36 75 45 77 60 69Z',dark,1)):'')
+      + nose(p);
+  }
+  const coverMouth = group('startled',move('translate(-6,4)',
+    path('M70 97L62 80Q56 74 55 69Q56 66 59 68L64 73Q58 65 61 64Q63 62 68 69Q64 62 67 62Q69 61 73 68Q72 64 75 64Q83 70 81 83L87 90Z',paper)
+    + path('M63 91L84 81L90 91L72 100Z',gold)
+    + path('M72 99L90 89L96 109H78Z',suit)
+    + gem(82,98,2.4)
+  ));
+  const secret = group('hush',move('translate(-1,5)',
+    path('M29 109L47 91L61 103L55 111Z',suit)
+    + path('M44 94Q38 85 45 83Q44 78 49 78Q50 73 55 76L57 69Q58 64 62 66Q65 67 63 74L61 83Q69 78 70 82Q71 84 64 93L57 99Z',paper)
+    + linework('M46 83L51 85M49 78L54 81M55 76L57 78','#925744',1.25)
+    + path('M43 88L61 97L56 104L38 94Z',gold)
+    + gem(45,99,2.3)
+  ));
+  const curl = (x,y,r=1) => move(`translate(${x} ${y}) scale(${r})`,path('M0 -9C-13 -10 -13 10 0 10C14 10 13 -8 0 -9Z',hair)
+    + linework('M-8 0Q-7 -7 0 -7',white,1.1)
+    + linework('M0 1C-5 1 -3 -5 1 -4C9 -1 3 8 -4 5','#744052',1.5));
+  const blossom = (x,y,r) => move(`translate(${x} ${y}) scale(${r})`,
+    path('M0 -5C4 -15 12 -5 6 -1C15 3 8 11 2 6Q-3 15 -7 6Q-14 3 -8 -2Q-8 -12 0 -5',white,1.8) + gem(0,0,3.5));
+  const feather = (x,y,angle,size,fill) => move(`translate(${x} ${y}) rotate(${angle}) scale(${size})`,
+    cut('M0 0C-8 -8 -12 -15 -10 -21L-6 -20L-9 -25Q-9 -37 3 -44Q11 -34 9 -26L5 -22L9 -23Q11 -10 0 0Z',fill)
+    + linework('M0 6L2 -34M1 -15L-4 -21M1 -12L5 -17',ink,1.5));
+
+  function hairBack(p) {
+    if (p.bride) return cut('M13 88C25 61 -2 9 60 15C122 9 95 61 107 88Q60 77 13 88Z',paper)
+      + mirror(linework('M18 84Q24 73 20 48Q18 32 28 27','#fff9ec',3.3) + dot(23,83,2,white))
+      + cut('M20 74Q29 68 23 50C17 17 42 17 50 18C62 -9 93 9 84 26Q103 35 95 59Q90 72 102 73Q69 89 20 74Z',hair)
+      + linework('M56 19Q63 7 76 12M66 20Q72 14 79 19','#ffc975',2.2);
+    if (p.chamber) return group('wig',cut('M31 80C3 73 15 44 21 41Q14 29 28 24Q22 12 40 14C46 -2 79 0 83 16Q96 17 92 31Q102 39 94 52Q110 70 87 81Z',hair)
+      + mirror(curl(27,65,1.08)+curl(26,48,1.1)+curl(31,30,1.15)+curl(43,18,1.08))
+      + curl(60,14,1.1));
+    if (p.king) return cut('M23 60C15 32 41 20 60 19C94 20 102 33 96 64Q99 84 60 95Q22 86 23 60Z',hair)
+      + mirror(curl(30,48)+curl(31,67)+curl(39,77)+curl(50,82)) + curl(64,84);
+    if (p.court) return cut('M24 71Q18 57 25 43Q23 19 52 19C85 14 100 35 96 62Q96 84 67 80Z',hair)
+      + mirror(curl(30,64,.96)+curl(30,48,1.05)+curl(38,33,1.04));
+    if (p.aunt) return cut('M18 69C11 24 21 23 33 19Q36 8 52 11Q69 -2 80 13C101 11 103 41 95 60L98 72Z',hair)
+      + mirror(curl(28,57,1.2)+curl(31,38,1.3)+curl(39,24,1.3)+curl(50,18,1.1)) + curl(65,20,1.5);
+    if (p.music) return cut('M23 66Q6 62 18 42Q8 31 25 25Q25 12 41 16Q43 1 57 10Q72 -1 82 11Q96 8 99 30Q111 42 104 54Q109 73 88 78L27 80Z',hair)
+      + mirror(curl(29,66)+curl(23,49,1.15)+curl(28,31,1.2)+curl(43,21,1.3))+curl(63,19,1.35);
+    const shape = 'M26 61Q17 52 24 43C21 19 47 15 63 18Q93 16 97 41Q105 52 94 62Q96 71 87 73L27 71Z';
+    return cut(shape,hair)
+      + (p.scribe||p.foot||p.tailor ? mirror(curl(31,61,.96)+curl(28,45,1.04)):'');
+  }
+
+  function coiffure(p) {
+    if (p.jester) return jesterHat;
+    if (p.bride) return path('M60 26C54 44 33 36 34 56Q24 38 38 25Q49 21 60 26Z',hair)
+      + path('M59 22Q82 16 92 38L86 61Q86 46 72 42Q60 39 59 22Z',hair)
+      + linework('M35 41Q38 32 51 31M67 30Q69 34 79 37','#ffc466',2)
+      + path('M28 34Q47 15 62 20Q88 18 94 39Q79 28 63 28Q45 28 28 34Z',gold)
+      + blossom(32,32,.84) + blossom(46,25,.75) + blossom(77,25,.74) + blossom(91,34,.91)
+      + path('M50 24L61 9L72 24L61 33Z',gold)
+      + path('M55 23L61 14L67 23L61 29Z','#199b98',1.2)
+      + fourPoint(58,18,5);
+    if (p.groom) return cut('M30 55C31 42 17 39 26 24C30 17 37 15 42 15Q35 8 29 15Q34 -2 51 13C72 0 100 13 96 33Q103 43 87 55Q89 40 78 28C71 40 45 45 42 34Q40 44 30 55Z',hair)
+      + linework('M32 29Q39 19 52 21M53 28Q71 14 81 21M80 21Q89 23 91 33','#c87656',2.4)
+      + path('M65 16Q47 16 44 27Q53 21 65 16','#ce7851',0)
+      + path('M45 31Q63 38 78 22Q67 44 47 36Z',dark,0);
+    if (p.king) return mirror(curl(34,39,.91)) + group('crown',crown);
+    if (p.court) return path('M31 53Q25 32 36 26C47 6 80 11 90 31Q96 43 85 51Q81 35 72 31Q53 45 41 35Z',hair)
+      + curl(36,37,.9)+curl(87,39,.9)
+      + linework('M42 25Q56 17 71 19M50 29Q62 28 65 23',white,2.4)
+      + linework('M53 33Q65 30 69 26','#877082',1.2)
+      + path('M82 23L96 19L94 28L100 35L84 33Z','#366580',1.8) + gem(87,28,3.8);
+    if (p.chamber) return group('wig',
+      path('M29 51Q21 27 37 19Q51 2 79 18Q95 24 90 50C73 26 49 26 29 51Z',hair)
+      + mirror(curl(33,41,.93)+curl(43,30,1.08)+curl(52,21,1.08))+curl(61,30,.97)
+      + path('M43 13Q58 8 78 15L78 11Q59 4 43 9Z',gold,1.2)
+      + gem(61,10,5.5,red));
+    if (p.aunt) return path('M29 51Q23 26 60 17Q87 13 91 50Q64 41 61 30Q42 45 29 51Z',hair)
+      + mirror(curl(34,39,.98)+curl(46,30,.98))+curl(60,25,1.24)
+      + feather(82,33,37,.83,red)
+      + feather(83,31,61,.74,gold)
+      + Array.from({length:13},(_,i)=>dot(31+i*4.5,32-9*Math.sin(i/12*Math.PI),2.6,white,1.1)).join('')
+      + gem(85,31,7,gold)+gem(85,31,4.2,red);
+    if (p.music) return path('M32 46Q35 15 62 11Q88 15 91 42Q66 27 58 26Q53 39 32 46Z',hair)
+      + curl(33,40,1.04) + curl(45,34,.92) + curl(57,23,1.35)
+      + curl(73,24,1.11) + curl(84,34,1.07) + curl(94,45,.95);
+    const hairdo = path('M30 53Q19 27 60 22Q99 21 90 53Q83 36 72 34L63 40L61 35L47 38L47 35Q33 41 30 53Z',hair)
+      + linework('M38 35L43 31M55 34L61 30M80 35L75 31',p.tailor?'#d97543':white,1.6);
+    if(p.foot) return hairdo
+      + cut('M32 33L33 13Q60 6 87 13L88 33Q60 26 32 33Z',suit)
+      + path('M33 18Q60 12 87 18V13Q60 6 33 13Z',gold,1.4)
+      + path('M27 33Q60 21 93 33C83 32 72 38 60 38C48 38 39 32 27 33Z',suit)
+      + linework('M36 32Q60 38 84 32',gold,2.7)
+      + path('M51 23L60 15L69 23L60 31Z',gold,1.6) + gem(60,23,3,red);
+    if(p.tailor) return hairdo
+      + cut('M24 31Q20 21 38 20C46 6 90 5 97 26Q101 38 84 34Q49 27 25 37Z',suit)
+      + path('M38 28Q39 14 61 14Q80 13 85 29L68 30Z',red)
+      + linework('M44 21L31 8M52 22L55 7M65 19L74 7M74 21L90 9',white,2.1)
+      + gem(31,8,3,red)+gem(55,7,3)+gem(74,7,3,'#5de4dc')+gem(90,9,3)
+      + path('M26 30Q61 20 94 30L91 38Q60 30 28 38Z',suit)
+      + linework('M31 34Q61 26 88 34','#fbde8a',1.4);
+    if(p.scribe) return hairdo + move('rotate(-10 60 28)',
+      cut('M22 30C14 17 32 7 54 12C71 6 87 16 91 25Q102 37 86 35L32 35Z',suit)
+      + path('M29 28Q61 22 88 28L91 37Q61 31 28 37Z',gold)
+      + linework('M34 22Q36 16 47 16M65 16L70 20','#cd6672',2))
+      + feather(80,29,45,.76,paper)+gem(82,30,5,red);
+    if(p.coach) return hairdo
+      + cut('M31 37L24 12Q58 -2 93 12L84 36Z',dark)
+      + path('M27 20L30 33L86 33L90 20Q60 13 27 20Z',red)
+      + linework('M32 14Q58 7 82 13','#91616e',2.7)
+      + cut('M12 28Q55 35 107 27C99 47 78 35 57 36C33 35 21 48 12 28Z',dark)
+      + linework('M20 33Q38 40 53 33M67 33Q88 39 99 32',gold,1.8)
+      + gem(59,25,8)+gem(59,25,4,red);
+    return hairdo
+      + cut('M19 54L26 40L14 44L25 28L18 26L37 19L32 10L47 15L60 4L66 13L83 8L81 18L100 25L95 28L106 43L94 42L94 55L79 33L59 41L63 32L39 43L41 35Z',hair)
+      + linework('M31 29L48 21M54 26L60 18M72 22L81 25','#fff0ad',2.6);
+  }
+  const crown = move('rotate(7 60 32)',
+    cut('M26 11L43 24L46 8L60 23L75 7L77 24L95 10L87 41Q60 36 31 42Z',gold)
+    + path('M31 33Q60 28 89 33L87 42Q60 36 32 42Z',gold)
+    + mirror(path('M34 22L45 29L35 30Z','#af5637',0) + gem(26,11,3.7) + gem(46,8,3.3)
+      + gem(42,35,3.4,'#1799a0'))
+    + path('M52 33L60 23L68 33L60 41Z',red,1.6) + fourPoint(58,30,3.5));
+  const bell = (x,y)=>dot(x,y,7.6,white)+gem(x,y,6.6)
+    + linework(`M${x} ${y+6}v-4`,ink,1.5)+dot(x,y+1,1.7,ink);
+  const jesterHat = cut('M27 52Q22 40 26 26Q25 19 11 35C14 -1 43 -2 62 24C83 -10 110 8 110 33Q96 17 94 26L93 55Q79 35 60 33Q38 34 27 52Z',red)
+    + path('M59 23C79 -5 109 1 110 33Q97 17 94 26L93 55Q82 39 60 33Z',suit)
+    + path('M20 17Q38 2 49 21Q30 12 20 17Z','#ff9b56',0)
+    + path('M69 21Q78 6 95 14Q79 15 69 21Z','#9bf0d8',0)
+    + path('M28 52Q56 24 92 52L95 34Q61 14 25 35Z',gold)
+    + path('M28 51L34 31L46 39L52 26L63 37L73 27L78 40L88 32L91 50Q59 26 28 51Z',dark,1.2)
+    + gem(60,31,6,red)+gem(39,37,3.3,'#1eaeb0')+gem(82,37,3.3,'#1eaeb0')
+    + bell(11,35)+bell(109,34);
+
+  function spectacles(p) {
+    if(p.scribe) return mirror(dot(47,56,11,'none',2.4) + linework('M36 55L29 52',ink,2.4)
+      + linework('M39 54Q40 49 45 48',white,1.8)) + linework('M58 54Q60 52 62 54',ink,2);
+    if(p.tailor || p.aunt) return dot(72,55,11.3,'none',3.3) + dot(72,55,11.3,'none',1.8,gold)
+      + linework('M74 47Q80 49 80 54',white,2)
+      + (p.aunt ? linework('M81 63L95 95',ink,4.2) + linework('M81 63L95 95',gold,2.1)
+        : linework('M82 61Q97 73 85 85',ink,2));
+    return '';
+  }
+  function props(p) {
+    if (p.groom) return path('M76 104Q75 97 70 94Q69 89 73 91L77 94L74 85Q73 80 77 81L81 90L82 81Q84 76 86 82L86 89L90 82Q94 79 94 85L91 92L96 89Q100 88 98 92L89 106Z',white,1.6)
+      + path('M73 100L94 97L95 109L74 111Z',suit)
+      + linework('M76 103L92 100',gold,2)
+      + blossom(34,90,.8) + gem(59,95,3.8,'#2cb5ad');
+    if(p.tailor) return mirror(path('M29 85Q31 82 40 82L35 110H24Z','#ffd270',1.5)
+      + linework('M29 87L35 88M28 91L31 92M28 95L34 96M26 99L29 100M26 103L32 104',ink,1.25));
+    if(p.scribe) return feather(29,102,-15,.89,paper)
+      + path('M25 97L35 96L37 100L42 103L41 110L20 109L20 103L26 100Z','#1d3650')
+      + linework('M26 99H35',gold,2.7);
+    if(p.aunt) return Array.from({length:11},(_,i)=>dot(34+i*5.2,86+14*Math.sin(i/10*Math.PI),3.7,white,1.4)).join('') + gem(60,103,5,red);
+    if(p.stable) return path('M47 89C40 112 78 120 74 89L67 90C69 107 50 106 54 90Z',gold)
+      + mirror(dot(51,94,1.4,dark)+dot(53,102,1.4,dark));
+    if(p.coach) return path('M25 85Q58 97 84 83L94 91Q52 109 25 85Z',red)
+      + path('M69 94L88 89L93 109L77 110Z',red)
+      + gem(79,94,5);
+    if(p.music) return move('rotate(-13 39 94)',
+      path('M20 92Q16 85 20 80Q24 78 28 80L32 79L37 56L42 57L39 78Q48 80 45 90C38 91 45 97 46 99C54 115 12 115 15 101Q21 95 20 92Z','#bf5d28',2)
+      + path('M37 54L43 54L36 91L28 91Z',dark,1.3)
+      + gem(40,56,5) + linework('M36 59L44 61M35 64L43 66',ink,3.7)
+      + linework('M38 61L29 101M40 61L31 101M25 96L36 98','#ffdfa0',1.3)
+      + path('M26 100L33 101L31 110L27 110Z',dark,1.25)
+      + linework('M13 85L104 103',ink,4) + linework('M13 85L104 103','#ffce8b',1.5));
+    return '';
+  }
+  let serial = 0;
+  const templates = new Map();
+  globalThis.portrait = name => {
+    const p = profiles[name];
+    if (!p) throw Error(`Неизвестный персонаж «${name}»`);
+    if (!templates.has(name)) {
+      const head = g(hairBack(p)+face(p)+expression(p)+coiffure(p)+spectacles(p),
+        `class="p-head${p.jester ? ' p-jester':''}${p.chamber ? ' p-chamberlain':''}"`);
+      const drawing = defs(p) + chair + clothes(p) + head + props(p) + group('gesture',coverMouth + secret) + rail;
+      templates.set(name,`<svg class="portrait" viewBox="0 0 120 120" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${drawing}</svg>`);
+    }
+    // Local paint IDs stay unique even when two identical guests sit together.
+    return templates.get(name).replaceAll('@',`paper${++serial}-`);
+  };
+})();
+
+</script>
+  <script>
+// props.js
+// Векторный реквизит. Знаки различаются силуэтом даже в маленькой печати.
+// Без внешних шрифтов, картинок и общих id — можно повторять на одной сцене.
+(() => {
+  const signs = {
+    W: ['0 0 48 44', `
+      <g fill="none" stroke-linecap="butt">
+        <circle cx="16" cy="25" r="11.5" stroke="#743916" stroke-width="8"/>
+        <circle cx="16" cy="25" r="11.5" stroke="#f6ad23" stroke-width="4"/>
+        <circle cx="32" cy="25" r="11.5" stroke="#743916" stroke-width="8"/>
+        <circle cx="32" cy="25" r="11.5" stroke="#ffbf31" stroke-width="4"/>
+        <path d="M27.5 25A11.5 11.5 0 0 1 16 36.5" stroke="#743916" stroke-width="8"/>
+        <path d="M27.5 25A11.5 11.5 0 0 1 16 36.5" stroke="#f6ad23" stroke-width="4"/>
+      </g>
+      <path d="M4.6 23.8Q6 13 17 13.6M21 25Q21.7 14.4 32.8 13.6M32 36.3Q41 36 43 27M12 35.6Q16 37 19.7 35.8" fill="none" stroke="#fff499" stroke-width="2.1"/>
+      <path d="M10 1.4L12 7L17 9L12 11L10 17L8 11L2 9L8 7Z" fill="#ffe384" stroke="#955218" stroke-width="1.8"/>
+      <path d="M31 3L33 8L38 10L33 12L31 17L29 12L24 10L29 8Z" fill="#ffef80" stroke="#955218" stroke-width="1.6"/>`],
+    E: ['0 0 48 44', `
+      <g stroke="#142d52" stroke-width="2.6">
+        <path d="M11 28Q4 19 8 12Q11 7 22 7Q33 7 36 12Q39 20 33 28Z" fill="#337bb7"/>
+        <path d="M5 11Q12 4 22 5Q33 4 39 11Z" fill="#21518b"/>
+        <path d="M16 8L14 2L22 5L29 2L28 8Z" fill="#ffbb3c" stroke-width="2"/>
+        <path d="M10 14H20V22H12Z M24 14H34L32 22H24Z" fill="#fff5c3" stroke-width="1.5"/>
+        <path d="M3 29H38Q44 29 44 24H40" fill="none" stroke-width="3.3"/>
+        <g fill="#fbe1a4" stroke-width="3.5">
+          <circle cx="10.5" cy="33" r="7.5"/>
+          <circle cx="37" cy="34" r="6.5"/>
+        </g>
+      </g>
+      <path d="M17 25H27M6 4H1M4 20H1" stroke="#367ec8" stroke-width="2.6"/>
+      <path d="M10 33H11M36.5 34H37.5" stroke-width="4.3" stroke="#163861"/>`],
+    X: ['0 0 48 44', `
+      <path d="M1.6 9L24 3L16 17L21 23L13 39L6 40Z M34 4L46 8L40 40L23 36L31 23L26 18Z" fill="#ffefcd" stroke="#592535" stroke-width="3"/>
+      <path d="M5 12L15 10M6 18L11 17M34 12L41 13.5M35 17L40 18" stroke="#b18656" stroke-width="2"/>
+      <path d="M13.5 35Q6 32 10 25Q12 22 18.5 24Z M32 26Q39 29 36 34Q33 38 27 34Z" fill="#ba2e48" stroke="#7b1b38" stroke-width="1.4"/>
+      <path d="M17 38L25 22L20 17L29 3" fill="none" stroke="#a53e44" stroke-width="2.3"/>`],
+    '-': ['0 0 48 44', `
+      <path d="M4 9H44V36H4Z" fill="#cfc8a8" stroke="#554843" stroke-width="3"/>
+      <path d="M4 10L24 25L44 10M4 35L17 21M44 35L31 21" fill="none" stroke="#554843" stroke-width="2.6"/>
+      <path d="M40 4L8 40" stroke="#fff0ca" stroke-width="9"/>
+      <path d="M40 4L8 40" stroke="#633545" stroke-width="5"/>`],
+    '*': ['0 0 48 44', `
+      <path d="M24 2L29.6 14.5L44 16.4L33.6 26L36 40L24 33L12 40L14.4 26L4 16.4L18.4 14.5Z" fill="#eed092" stroke="#654123" stroke-width="3.2"/>
+      <path d="M24 4L24 22L19 16L7 17L24 22L14 37L24 31L24 22L34 37L32 25L24 22L41 17L29 16Z" fill="#a96c37"/>
+      <path d="M24 15L26 20L31 22L26 24L24 29L22 24L17 22L22 20Z" fill="#fff5be"/>`],
+    note: ['0 0 56 42', `
+      <path d="M2 3Q28 1 54 3V39H2Z" fill="#efd5a1" stroke="#58301f" stroke-width="3"/>
+      <path d="M3 37L26 16L53 37" fill="#ffeac0" stroke="#8f593b" stroke-width="2"/>
+      <path d="M4 7L28 31L52 7" fill="#ae692b" opacity=".3"/>
+      <path d="M2 3Q28 1 54 3L29 25H26Z" fill="#fff5d5" stroke="#663823" stroke-width="2.6"/>
+      <path d="M8 6H49" stroke="white" stroke-width="2"/>
+      <circle cx="28" cy="23" r="7.5" fill="#bd3036" stroke="#722333" stroke-width="2.5"/>
+      <path d="M23 23Q24 17 30 18" fill="none" stroke="#ff9674" stroke-width="2"/>
+      <path d="M28 20L31 23L28 27L25 23Z" fill="#ef8558"/>`],
+    fan: ['0 0 52 60', `
+      <path d="M25 54Q40 52 44 40Q47 31 41 35Q39 37 44 40" fill="none" stroke="#884427" stroke-width="2"/>
+      <path d="M27 52L2 10Q18 1 32 2Q43 3 49 8Z" fill="#ab2540" stroke="#472638" stroke-width="2.7"/>
+      <path d="M4 12Q26 -1 47 10L44 15Q24 6 7 17Z" fill="#ffbf48"/>
+      <path d="M27 52L13 6L23 15L27 52L32 2L39 13Z" fill="#701e39"/>
+      <path d="M26 50L3 10M26 50L14 6M26 50L24 3M26 50L34 4M26 50L47 8" stroke="#ef9b41" stroke-width="1.9" fill="none"/>
+      <path d="M14 30Q25 23 38 29L27 56Z" fill="#c18b3b" stroke="#592331" stroke-width="2.4"/>
+      <path d="M26 49L20 29M26 49L26 28M26 49L34 29" stroke="#ffe597" stroke-width="2.5"/>
+      <circle cx="26" cy="52" r="5.6" fill="#f1bc49" stroke="#562533" stroke-width="2"/>
+      <circle cx="26" cy="52" r="2.5" fill="#a33147"/>`]
+  };
+
+  function wheel(x, y, radius) {
+    const spokes = Array.from({length: 6}, (_, i) =>
+      `<path transform="rotate(${30 * i})" d="M0 -30V30"/>`).join('');
+    return `<g transform="translate(${x} ${y}) scale(${radius / 32})">
+      <g class="wh-wheel">
+        <circle r="30" fill="none" stroke="#351d2b" stroke-width="8"/>
+        <circle r="30" fill="none" stroke="#e69841" stroke-width="4"/>
+        <circle r="29" fill="none" stroke="#fff09f" stroke-width="1.2"/>
+        <g stroke="#402034" stroke-width="5">${spokes}</g>
+        <g stroke="#d79541" stroke-width="2.6">${spokes}</g>
+        <circle r="8" fill="#973c3b"/><circle r="4.3" fill="#ffd563" stroke-width="1.2"/>
+      </g></g>`;
+  }
+
+  signs.coach = ['0 0 422 152', `
+    <style>
+      @media (prefers-reduced-motion:no-preference) {
+        .wh-wheel {animation:wh-turn .64s linear infinite}
+        .wh-legs {animation:wh-gallop .44s ease-in-out infinite alternate}
+        .wh-offset {animation-delay:-.44s}
+        .wh-horse {animation:wh-rise .44s ease-in-out infinite alternate}
+        .wh-car {animation:wh-rattle .23s ease-in-out infinite alternate}
+      }
+      @keyframes wh-turn { to {transform:rotate(360deg)} }
+      @keyframes wh-gallop { from {transform:rotate(-26deg)} to {transform:rotate(26deg)} }
+      @keyframes wh-rise { from {transform:translateY(-3px)} to {transform:translateY(3px)} }
+      @keyframes wh-rattle {to {transform:translateY(-3px)}}
+    </style>
+    <ellipse cx="198" cy="143" rx="191" ry="5.6" fill="#261523" opacity=".37"/>
+    <g stroke="#391e29" stroke-width="2.6">
+      <path d="M14 101Q96 113 196 98L232 91L200 108L66 119Z" fill="#8f4d2d"/>
+      <path d="M8 92Q14 120 83 115Q171 121 184 87L209 90Q201 107 189 111Q91 128 15 111Z" fill="#d38634"/>
+      <g class="wh-car">
+        <path d="M36 101L10 93L13 64L43 59Z" fill="#69243d"/>
+        <path d="M5 67L14 56L38 53L40 63Z" fill="#ae4348"/>
+        <path d="M17 56L21 96M28 54L32 100" stroke="#efaf50" stroke-width="5"/>
+        <path d="M144 97Q182 98 180 65H168L169 59H204V68H190Q194 104 154 112Z" fill="#226079"/>
+        <path d="M158 105Q188 98 186 70" fill="none" stroke="#f8c46b"/>
+        <path d="M170 58V44L166 37L173 37L179 27L187 37L193 37L188 44L186 58Z" fill="#eebb55"/>
+        <path d="M171 43H187L185 53H173Z" fill="#fff5a4" stroke-width="1.6"/>
+        <circle cx="179" cy="28" r="4" fill="#e16b32"/>
+        <path d="M30 43C27 61 39 85 43 90Q49 106 75 110H123Q149 109 155 85Q169 61 163 43Z" fill="#155785"/>
+        <path d="M31 70Q48 90 98 84Q137 89 162 71L144 100L118 109H70L42 94Z" fill="#133b64" stroke="none"/>
+        <path d="M66 31L82 18L96 19L110 18L131 31Z" fill="#124970"/>
+        <path d="M79 12L90 17L96 6L103 17L116 11L110 24H83Z" fill="#ffc650"/>
+        <circle cx="96" cy="8" r="3.5" fill="#ffca41"/>
+        <path d="M21 45Q30 28 61 27Q97 17 130 27Q153 24 171 43Z" fill="#215f82"/>
+        <path d="M31 39Q79 19 157 36" stroke="#5699a6" fill="none" stroke-width="4"/>
+        <path d="M53 41Q58 27 88 23M75 41L91 23M109 40L103 23M137 42Q126 29 107 23" stroke="#dc973a" fill="none" stroke-width="3.3"/>
+        <path d="M21 39Q100 30 170 39L174 45Q158 49 151 44Q137 50 126 45Q118 51 98 44Q82 51 67 45Q60 51 44 45Q23 50 19 44Z" fill="#efb34d"/>
+        <path d="M25 42Q100 34 168 42" stroke="#ffe896" fill="none" stroke-width="2"/>
+        <path d="M38 52L63 50L66 78L45 75ZM127 50L154 52L150 76L124 78Z" fill="#ffe6aa"/>
+        <path d="M39 52Q64 49 65 68Q60 65 56 70Q57 54 39 52M153 52Q125 53 127 69Q135 65 135 71Q138 56 153 52" fill="#af313e" stroke-width="1.5"/>
+        <path d="M68 45H124L117 107H75Z" fill="#20638a" stroke="#e5a84d" stroke-width="3"/>
+        <path d="M76 52Q98 46 116 52L113 76H79Z" fill="#ffe6aa"/>
+        <path d="M77 52Q94 50 98 57Q83 56 83 70L78 74ZM115 52Q98 51 98 57Q106 56 111 71L113 73Z" fill="#a53241" stroke-width="1.6"/>
+        <path d="M80 53Q94 58 112 53" fill="none" stroke="#e69944" stroke-width="2"/>
+        <path d="M80 81H113L111 102H82Z" fill="#163961" stroke="#f4b545" stroke-width="1.8"/>
+        <path d="M87 90L92 91L96 84L101 91L106 89L102 98H91Z" fill="#ffcf67" stroke="#924727" stroke-width="1.2"/>
+        <path d="M119 77L126 76M47 81Q44 91 57 88Q67 92 64 97M135 82Q143 79 143 84Q144 91 133 88Q128 87 129 98" fill="none" stroke="#efb44b" stroke-width="3"/>
+        <path d="M72 112H122L126 117H67Z" fill="#eda33a"/>
+      </g>
+      ${wheel(43, 115, 32)}
+      ${wheel(155, 119, 27)}
+      <g class="wh-horse">
+        <path d="M263 64Q239 40 219 52Q202 61 184 47Q192 61 208 64Q196 70 180 64Q197 82 223 73Q216 76 213 85Q237 72 253 75Z" fill="#81402f"/>
+        <path d="M193 67Q208 75 228 63Q239 56 255 68" fill="none" stroke="#db8153" stroke-width="4"/>
+        <g transform="translate(270 88)">
+          <g class="wh-legs wh-offset">
+            <path d="M-11 -7L8 -8Q16 6 -6 15L-15 33L-23 51L-31 50L-29 44L-21 25L-19 9Z" fill="#c68e65"/>
+            <path d="M-32 44H-23L-22 52L-34 51Z" fill="#4a2230"/>
+          </g>
+        </g>
+        <g transform="translate(325 88)">
+          <g class="wh-legs">
+            <path d="M-8 -14L10 -6L11 9L25 20L30 44L23 46L18 26L1 17Z" fill="#c68e65"/>
+            <path d="M21 41L31 41L35 49L22 49Z" fill="#4a2230"/>
+          </g>
+        </g>
+        <path d="M312 64C319 21 349 14 373 26L360 43L329 66Z" fill="#874023"/>
+        <path d="M331 47Q326 31 308 40Q314 26 332 27Q319 29 311 15Q326 22 343 16Q361 11 373 28Z" fill="#a84825"/>
+        <path d="M326 22Q338 26 349 20" fill="none" stroke="#ef9b51" stroke-width="4"/>
+        <path d="M248 68Q257 47 282 55Q308 64 322 51Q333 35 360 28L355 11L368 20L378 13L378 26L398 42Q408 40 410 52Q412 63 402 67Q397 70 386 62Q376 58 366 57Q350 62 348 81Q344 100 321 103Q290 101 275 95Q252 100 246 83Z" fill="#ffe0a2"/>
+        <path d="M250 74Q256 55 274 59L282 64Q257 61 254 81M324 57Q347 28 365 31L363 38Q342 43 334 65Z" fill="#ffefd1" stroke="none"/>
+        <path d="M283 89L308 92Q335 94 344 79Q339 101 320 101Q294 99 274 92ZM381 54Q358 51 349 64Q361 39 381 54" fill="#dc9665" stroke="none"/>
+        <g transform="translate(260 82)">
+          <g class="wh-legs">
+            <path d="M-9 -12Q-19 0 -7 17L-23 25L-39 45L-33 50L-14 32L8 28Q19 27 16 17L14 11Q23 3 19 -7" fill="#ffdfa1"/>
+            <path d="M-39 43L-31 49L-39 55L-47 49Z" fill="#582935"/>
+            <path d="M-17 26L7 22Q11 20 7 11" fill="none" stroke="#db9260" stroke-width="3"/>
+          </g>
+        </g>
+        <g transform="translate(329 85)">
+          <g class="wh-legs wh-offset">
+            <path d="M-12 0Q-16 17 4 22L20 26L8 39L15 43L33 24Q35 18 27 16L13 11L16 -6" fill="#ffe0a2"/>
+            <path d="M8 35L17 43L12 49L2 42Z" fill="#582935"/>
+            <path d="M18 22L24 23L13 37" stroke="#db9260" fill="none" stroke-width="3"/>
+          </g>
+        </g>
+        <path d="M385 51Q397 36 405 44Q415 51 407 63Q400 72 386 60" fill="#e99576"/>
+        <path d="M401 51L404 49M391 57Q396 62 401 58" fill="none" stroke-width="3"/>
+        <circle cx="375" cy="37" r="6" fill="#fff6d8" stroke-width="1.8"/>
+        <circle cx="377" cy="36" r="3.5" fill="#301826" stroke="none"/>
+        <path d="M369 29Q375 24 381 29" fill="none"/>
+        <path d="M359 26L366 23L390 58L385 61ZM379 55L392 39L396 42L384 61Z" fill="#ad2c42" stroke-width="1.8"/>
+        <path d="M372 24Q351 14 360 3Q367 6 372 17Q374 6 385 6Q385 15 372 24Z" fill="#bc2841"/>
+        <path d="M275 52Q307 61 317 51L302 75L276 74Z" fill="#237a92"/>
+        <path d="M278 60L286 69L293 63L299 70L307 62" fill="none" stroke="#f3bd51" stroke-width="3.8"/>
+        <path d="M316 52L325 47Q336 70 351 72L345 85Q323 82 316 52ZM284 57L293 59L287 99L278 97Z" fill="#8c2c39"/>
+        <path d="M185 92Q290 77 342 79" fill="none" stroke="#3a1c24" stroke-width="8"/>
+        <path d="M185 91Q290 76 342 78" fill="none" stroke="#d99149" stroke-width="4"/>
+        <path d="M191 65Q314 100 384 59" fill="none" stroke-width="2.3"/>
+        <circle cx="342" cy="78" r="7" fill="#fcb849"/>
+        <circle cx="342" cy="78" r="2" fill="#8d303b"/>
+        <circle cx="384" cy="60" r="4" fill="#f9c349"/>
+      </g>
+    </g>`];
+
+  // Клубника с листочками и небольшая порция взбитых сливок.
+  function berry(x, y, angle) {
+    return `<g transform="translate(${x} ${y}) rotate(${angle})" stroke-width="1.7">
+      <path d="M-1 -5C-13 -13 -14 4 0 11C13 5 13 -11 -1 -5" fill="#d54045" stroke="#741935"/>
+      <path d="M-4 0L-3 1M-4 4L-3 5M1 -1L1 0M5 1L4 2M0 5L0 6" stroke="#ffb675"/>
+      <path d="M-8 -7L-1 -6L-1 -12L2 -7L8 -8L4 -4L6 -3L0 -4L-5 -2L-3 -5Z" fill="#62995e" stroke="#28493a"/>
+    </g>`;
+  }
+  function cream(x, y) {
+    return `<g transform="translate(${x} ${y})">
+      <path d="M-17 1Q-21 -7 -12 -9Q-14 -14 -6 -17Q1 -20 -6 -25Q6 -25 6 -17Q14 -16 12 -9Q22 -7 17 1Q0 6 -17 1Z" fill="#fff3d4" stroke="#864835" stroke-width="2.1"/>
+      <path d="M-12 -9Q8 -7 5 -18M-19 -3Q8 1 11 -10" fill="none" stroke="#dfae76" stroke-width="2.7"/>
+    </g>`;
+  }
+  signs.dessert = ['0 0 400 130', `
+    <ellipse cx="200" cy="116" rx="151" ry="12" fill="#210f1c" opacity=".28"/>
+    <g stroke="#313043" stroke-width="2.5">
+      <path d="M33 78L23 62Q2 54 3 72Q7 82 22 82L43 91M366 78L377 62Q398 54 397 72Q393 82 378 82L357 91" fill="none" stroke-width="8"/>
+      <path d="M33 78L23 62Q2 54 3 72Q7 82 22 82L43 91M366 78L377 62Q398 54 397 72Q393 82 378 82L357 91" fill="none" stroke="#e2ece9" stroke-width="4"/>
+      <path d="M22 76Q30 120 200 122Q370 120 378 76Z" fill="#9eabc0"/>
+      <path d="M38 85L50 99L79 105L62 89ZM66 91L88 108L108 110L88 92ZM340 88L311 108L333 105L358 87ZM119 108L152 118H239L277 107Z" fill="#eff3ed" stroke="none"/>
+      <ellipse cx="200" cy="77" rx="179" ry="33" fill="#c6d9db"/>
+      <ellipse cx="200" cy="77" rx="171" ry="29" fill="#f3f6eb" stroke="#697287" stroke-width="2"/>
+      <ellipse cx="200" cy="77" rx="163" ry="26" fill="#9dabb8" stroke="#e1c075" stroke-width="2.8"/>
+      <ellipse cx="200" cy="78" rx="151" ry="19" fill="#d3e2df" stroke="#6b7282" stroke-width="1.8"/>
+    </g>
+    <g stroke="#73422e" stroke-width="2.5">
+      <path d="M133 71V39Q199 32 267 39V71Q209 83 133 71Z" fill="#efb15b"/>
+      <path d="M139 43L150 64L157 44L169 66L181 45L194 65L204 45L218 64L228 44L242 64L250 43L260 61" stroke="#ffd889" fill="none" stroke-width="5"/>
+      <path d="M133 57Q200 67 267 57V64Q205 75 133 64Z" fill="#b83241" stroke-width="1.5"/>
+      <path d="M132 37Q120 44 131 51Q141 56 144 47Q151 59 164 49Q180 63 187 50Q194 67 208 51Q217 64 232 50Q243 61 253 48Q273 59 272 43Q267 31 246 34Z" fill="#fff3cd"/>
+      <ellipse cx="200" cy="36" rx="68" ry="9" fill="#ffefcd"/>
+      <path d="M162 34V15H238V34Q203 44 162 34Z" fill="#ffc365"/>
+      <path d="M160 14Q159 33 170 24Q180 33 190 24Q198 39 207 25Q213 31 225 24Q245 33 239 14Z" fill="#fff1d2" stroke-width="2"/>
+      <ellipse cx="200" cy="15" rx="40" ry="7" fill="#f9dda9"/>
+      ${berry(182, 14, -25)}${berry(201, 13, 14)}${berry(219, 14, 35)}
+      ${berry(147, 33, -35)}${berry(252, 33, 23)}
+      ${cream(101, 69)}${berry(81, 64, -48)}${berry(121, 57, -11)}
+      ${cream(297, 69)}${berry(280, 57, 8)}${berry(318, 64, 46)}
+      <path d="M40 77L61 75V99L41 95L51 87Z M358 76L381 73L371 87L381 96L357 98Z" fill="#ab253a"/>
+      <path d="M47 70H355L368 88L355 106H47L59 88Z" fill="#ffe5ab"/>
+      <path d="M56 74H353L362 88L353 102H56L64 88Z" fill="#fff1c8" stroke="#c88439" stroke-width="1.5"/>
+      <path d="M354 88H376L381 84L390 85L399 92L389 91L384 97L375 97L372 91H354Z" fill="#bd3736" stroke-width="2"/>
+      <circle cx="353" cy="88" r="4" fill="#e1a63e"/>
+    </g>
+    <text x="206" y="94.5" text-anchor="middle" fill="#4a2421" font-family="Georgia, serif" font-weight="bold" font-size="18" textLength="266" lengthAdjust="spacingAndGlyphs">Том первый. Страница первая</text>`];
+
+  globalThis.Prop = key => {
+    const [box, drawing] = signs[key];
+    return `<svg xmlns="http://www.w3.org/2000/svg" class="prop" aria-hidden="true"
+      viewBox="${box}" stroke-linejoin="round" stroke-linecap="round">${drawing}</svg>`;
+  };
+})();
+
+</script>
+  <script>
+// sound.js
+// Камерная партитура. Источники и огибающие получают время звуковых часов,
+// а ход игры от них не зависит. Ни загрузки, ни проигрывания до первого жеста.
+(() => {
+  let ctx, bus, enabled = true, noise;
+  const live = new Set();
+  const Audio = globalThis.AudioContext || globalThis.webkitAudioContext;
+
+  function unlock() {
+    if (!enabled || !Audio) return;
+    try {
+      if (!ctx || ctx.state === 'closed') {
+        ctx = new Audio();
+        noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+        const samples = noise.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+      }
+      if (ctx.state !== 'running') ctx.resume().catch(() => {});
+    } catch {
+      ctx = null; // Браузер без аудиовыхода оставляет игру немой.
+    }
+  }
+
+  function stop() {
+    if (!bus) return;
+    const now = ctx.currentTime;
+    // Удаляем и те ноты, которые были запланированы вперёд.
+    bus.gain.setTargetAtTime(0, now, .004);
+    for (const source of live) source.stop(now + .025);
+    bus = null;
+  }
+
+  function enable(value) {
+    enabled = !!value;
+    if (!enabled) stop();
+    else if (ctx) unlock();
+  }
+
+  function voice(source, time, attack, duration, volume, filter) {
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0, time);
+    env.gain.linearRampToValueAtTime(volume, time + attack);
+    env.gain.exponentialRampToValueAtTime(.00001, time + duration);
+    if (filter) source.connect(filter).connect(env);
+    else source.connect(env);
+    env.connect(bus);
+    live.add(source);
+    source.onended = () => {
+      live.delete(source);
+      source.disconnect();
+      if (filter) filter.disconnect();
+      env.disconnect();
+    };
+    source.start(time);
+    source.stop(time + duration);
+  }
+
+  function tone(time, hz, duration, level, attack = .003) {
+    const osc = ctx.createOscillator();
+    osc.frequency.value = hz;
+    voice(osc, time, attack, duration, level);
+  }
+
+  function rustle(time, hz, end, attack, duration, level, q = 1) {
+    const breathe = ctx.createBufferSource(), filter = ctx.createBiquadFilter();
+    breathe.buffer = noise;
+    filter.type = 'bandpass';
+    filter.Q.value = q;
+    filter.frequency.setValueAtTime(hz, time);
+    filter.frequency.exponentialRampToValueAtTime(end, time + duration);
+    voice(breathe, time, attack, duration, level, filter);
+  }
+
+  // У лютни высокие обертоны гаснут первыми, у колокола они не кратны тону.
+  function lute(t, f) {
+    tone(t, f, .98, .36);
+    tone(t, 2 * f, .47, .16);
+    tone(t, 3.004 * f, .34, .071);
+    tone(t, 4.008 * f, .16, .035);
+    rustle(t, 2600, 900, .002, .055, .15);
+  }
+
+  function bell(t, f, length, volume) {
+    for (const [ratio, weight, duration] of [[1,1,1], [1.004,.34,.83],
+      [2.01,.5,.75], [2.68,.22,.33], [4.08,.14,.27]]) {
+      tone(t, f * ratio, length * duration, volume * weight);
+    }
+  }
+
+  function play(name, beat = 0) {
+    if (!enabled || !ctx || ctx.state === 'closed') return;
+    if (!bus) {
+      bus = ctx.createGain();
+      bus.gain.value = .22;
+      bus.connect(ctx.destination);
+    }
+    const t = ctx.currentTime + .004;
+    switch (name) {
+      case 'tick':
+        lute(t, [293.66, 369.99, 440, 493.88, 440, 369.99][beat % 6]);
+        break;
+      case 'jester':
+        bell(t + .035, 1318.51, .38, .12);
+        bell(t + .12, 1760, .54, .09);
+        break;
+      case 'bow':
+        rustle(t, 730, 1270, .076, .21, .29, 1.8);
+        rustle(t + .113, 1180, 400, .09, .64, .48, 1.3);
+        tone(t + .117, 184.99, .53, .086, .083);
+        break;
+      case 'paper':
+        rustle(t, 1550, 4300, .045, .18, .24);
+        rustle(t + .053, 3400, 1700, .023, .16, .13);
+        break;
+      case 'swap':
+        rustle(t, 800, 3600, .066, .24, .24);
+        tone(t + .062, 440, .12, .23);
+        tone(t + .138, 587.33, .215, .26);
+        break;
+      case 'win':
+        [293.66, 440, 587.33, 739.99, 880].forEach((f, i) => lute(t + i * .092, f));
+        break;
+      case 'chapel':
+        bell(t, 587.33, 3.28, .31);
+        bell(t + .52, 440, 3.57, .32);
+        bell(t + 1.23, 587.33, 3.9, .27);
+        break;
+    }
+  }
+  globalThis.Sound = Object.freeze({ enable, unlock, play, stop });
+})();
+
+</script>
+  <script>
+// scenery.js
+// Слои бумажной сцены. Размеры кулис и светильников независимы от координат кресел.
+(() => {
+  const pattern = `<svg xmlns="http://www.w3.org/2000/svg" width="118" height="152" viewBox="0 0 118 152">
+    <g fill="#86c7ac" stroke="#86c7ac" stroke-width="1">
+      <path d="M59 18C46 35 73 35 59 51C50 28 26 45 45 56C42 37 64 58 51 59H67C54 58 76 37 73 56C92 45 68 28 59 51C45 35 72 35 59 18ZM54 64H64L59 73Z"/>
+      <g fill="none">
+        <path d="M59 7C56 32 11 31 30 55S56 84 59 136C62 84 69 79 88 55S62 32 59 7Z"/>
+        <path d="M46 111C39 74 15 91 8 67C32 78 21 29 38 24M72 111C79 74 103 91 110 67C86 78 97 29 80 24M0 4Q0 24 16 31Q0 38 0 51M118 4Q118 24 102 31Q118 38 118 51"/>
+      </g>
+      <path d="M49 105C53 81 24 71 40 77L35 68Q22 76 49 105M69 105C65 81 94 71 78 77L83 68Q96 76 69 105M59 140L63 145L59 151L55 145Z"/>
+    </g></svg>`;
+  const defs = `<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldThread" x1="0" x2="1" y1="0" y2=".25"><stop stop-color="#542415"/><stop offset=".2" stop-color="#ca7e31"/><stop offset=".36" stop-color="#ffe091"/><stop offset=".56" stop-color="#ad5b14"/><stop offset=".77" stop-color="#f8c262"/><stop offset="1" stop-color="#773116"/></linearGradient>
+    <linearGradient id="velvet">
+      <stop stop-color="#250c21"/><stop offset=".04" stop-color="#812135"/><stop offset=".11" stop-color="#3b0d24"/><stop offset=".19" stop-color="#9f213a"/><stop offset=".25" stop-color="#be3544"/><stop offset=".34" stop-color="#570e27"/><stop offset=".4" stop-color="#280a1c"/><stop offset=".52" stop-color="#83152f"/><stop offset=".57" stop-color="#96233a"/><stop offset=".68" stop-color="#34091f"/><stop offset=".76" stop-color="#64172b"/><stop offset=".86" stop-color="#ba3344"/><stop offset=".94" stop-color="#660e2a"/><stop offset="1" stop-color="#370a21"/>
+    </linearGradient>
+    <linearGradient id="satin" x1="0" x2=".28" y1="0" y2="1">
+      <stop stop-color="#170b20"/><stop offset=".4" stop-color="#550c21"/><stop offset=".53" stop-color="#ad2537"/><stop offset=".62" stop-color="#731328"/><stop offset=".68" stop-color="#390e21"/><stop offset=".85" stop-color="#ae263e"/><stop offset="1" stop-color="#3e0a1e"/>
+    </linearGradient>
+    <radialGradient id="flameLight">
+      <stop stop-color="#ffebae" stop-opacity=".85"/><stop offset=".15" stop-color="#ffc049" stop-opacity=".46"/><stop offset=".48" stop-color="#ff8d16" stop-opacity=".17"/><stop offset="1" stop-color="#ff7a0e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beeswax"><stop stop-color="#9d5325"/><stop offset=".35" stop-color="#fff5c3"/><stop offset="1" stop-color="#f2952a"/></linearGradient>
+    <g id="candle">
+      <path fill="url(#beeswax)" d="M-5 0V-37Q0-34 5-38V0Z"/>
+      <path fill="#fff2c6" d="M-5-37Q2-35 5-38L2-26 0-32 -3-17Z"/>
+      <circle cy="-47" r="79" fill="url(#flameLight)"/>
+      <path d="M0-36L1-43" stroke="#66261a" stroke-width="2"/>
+      <g class="flame"><path fill="#ffb430" d="M0-39Q-12-43 2-63C-1-52 13-47 0-39"/>
+        <path fill="#fffadc" d="M0-39Q-7-45 0-54Q6-42 0-39"/></g>
+      <path d="M-14-2H14Q12 4 5 5Q10 10 3 12V17H-3V12Q-10 10-5 5Q-12 4-14-2Z" fill="url(#goldThread)" stroke="#652f1a"/>
+      <path d="M-13-2H13M-4 5H4" stroke="#ffdc84" stroke-width="2"/>
+    </g>
+    <g id="sconce">
+      <path d="M0 48C-30 4-38 76-55 28M0 48C30 4 38 76 55 28" stroke="#462016" stroke-width="9" fill="none"/>
+      <path d="M0 48C-30 4-38 76-55 28M0 48C30 4 38 76 55 28M0-6V69" stroke="url(#goldThread)" stroke-width="6" fill="none"/>
+      <path d="M-21 45Q0 55 21 45Q15 56 7 59L3 74H-3L-7 59Q-15 56-21 45M0 72Q13 82 0 95Q-13 82 0 72" fill="url(#goldThread)" stroke="#9e5323"/>
+      <use href="#candle" y="-20"/><use href="#candle" x="-54" y="16"/><use href="#candle" x="54" y="16"/>
+    </g>
+    <g id="wings">
+      <path fill="url(#velvet)" d="M-20 0H319C260 295 146 486 85 541Q131 838 207 1030H-20Z"/>
+      <path fill="#240819" opacity=".66" d="M0 41H282Q195 422 60 532Q208 297 133 127L0 339Z"/>
+      <path d="M144 0Q181 313 38 539Q164 200 72 0M219 0Q221 307 57 528Q198 231 167 0M37 0Q133 277 19 526Q47 264 0 170V0" fill="#19081a" opacity=".47"/>
+      <path d="M268 0Q203 369 63 526Q242 350 297 0M93 0Q135 288 30 525Q179 194 117 0" fill="#ed4753" opacity=".28"/>
+      <path d="M28 544Q22 902 79 1010H15Q40 843 28 544M54 542Q70 838 155 1021H99Q67 913 54 542M64 542Q145 830 193 1000Q113 912 64 542" fill="#240716" opacity=".67"/>
+      <path d="M77 547Q115 837 190 1010M306 0C250 275 145 461 76 530" stroke="#bd773f" stroke-width="3" fill="none"/>
+      <path d="M318 0C259 298 143 487 85 541Q131 838 207 1030" stroke="url(#goldThread)" stroke-width="8" fill="none"/>
+      <path d="M-29 497Q49 489 93 545M-20 529Q40 519 81 546Q146 586 128 651" stroke="#3b1020" stroke-width="15" fill="none"/>
+      <path d="M-29 497Q49 489 93 545M-20 529Q40 519 81 546Q146 586 128 651" stroke="url(#goldThread)" stroke-width="11" fill="none"/>
+      <path d="M-29 497Q49 489 93 545M-20 529Q40 519 81 546Q146 586 128 651" stroke="#ffe096" stroke-dasharray="2 6" stroke-width="8" fill="none" opacity=".5"/>
+      <g transform="translate(128 645) rotate(6)" fill="url(#goldThread)" stroke="#713219" stroke-width="2">
+        <circle r="13"/><path d="M0 9Q18 19 14 33L23 100Q0 112-23 100L-14 33Q-18 19 0 9"/>
+        <rect x="-16" y="26" width="32" height="11" rx="4"/><path d="M-9 40L-15 98M-3 40L-5 100M5 42L7 101M10 41L16 100" fill="none"/>
+      </g>
+      <g transform="matrix(.78 0 -.19 1 4 0)">
+      <path d="M-20-10H605Q351 213 118 248L-20 159Z" fill="#13091c" opacity=".66"/>
+      <path d="M-20 -10H604Q442 153 300 138Q157 295-15 202Z" fill="url(#satin)" stroke="#3d0a22" stroke-width="6"/>
+      <path d="M-10 89Q146 242 322 88Q400 106 568 0Q432 141 306 113Q136 277-10 127Z" fill="#3c0d23" opacity=".7"/>
+      <path d="M-10 190Q151 278 304 127Q425 151 609-17" stroke="url(#goldThread)" stroke-width="9" fill="none"/>
+      <path d="M-10 181Q151 269 304 118Q425 142 609-26" stroke="#e4a95c" stroke-width="2" fill="none"/>
+      <path d="M-10 202Q151 290 304 139Q425 163 609-5" stroke="#bc7632" stroke-width="12" stroke-dasharray="2.4 4" fill="none"/>
+      </g>
+    </g>
+  </defs></svg>`;
+  const side = side => `<div class="wing ${side}">
+      <svg viewBox="0 0 620 1000" preserveAspectRatio="none"><use href="#wings"/></svg>
+      <svg viewBox="-130 -160 260 290"><use href="#sconce"/></svg></div>`;
+  const svg = document.querySelector('#scenery');
+  svg.innerHTML = `${defs}<div class="wall"></div><div class="light"></div><div class="dust"></div>${side('left')}${side('right')}<div class="shade"></div><div class="grain"></div>`;
+  svg.querySelector('.wall').style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(pattern)}")`;
+  let seed = 8543;
+  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  // Один маленький тайл зерна для фактуры бумаги.
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 192;
+  const pen = canvas.getContext("2d");
+  const tile = pen.createImageData(192,192);
+  for (let i=0; i<tile.data.length; i+=4) {
+    tile.data[i] = tile.data[i+1] = tile.data[i+2] = rand() * 255;
+    tile.data[i+3] = 255;
+  }
+  pen.putImageData(tile,0,0);
+  svg.querySelector('.grain').style.backgroundImage = `url(${canvas.toDataURL()})`;
+  svg.querySelector('.dust').innerHTML = Array.from({length:115},(_,i) =>
+    `<i class="${i%7===0?'star':''}" style="top:${rand()*96}%;left:${rand()*100}%;opacity:${.12+rand()*.65};transform:scale(${rand()*1.25+.5})"></i>`).join('');
+})();
+
+</script>
+  <script>
+// ornaments.js
+// Латунные значки и резьба на планшете сцены.
+const Icon = name => {
+  const paths = {
+    volume:'M3 9H7L13 4V20L7 15H3ZM17 8Q21 12 17 16M19 4Q27 12 19 20',
+    mute:'M3 9H7L13 4V20L7 15H3ZM17 9L23 15M23 9L17 15',
+    swap:'M3 8H21L16 3M21 16H3L8 21',
+    undo:'M9 5L3 11 9 17M3 11H15Q21 11 21 17V19',
+    reset:'M4 10A8.4 8.4 0 1 1 4.8 16M4 4V10H10',
+    step:'M4 4L16 12L4 20ZM20 5V19',
+    pause:'M7 4V20M17 4V20',
+    play:'M5 3L20 12 5 21Z',
+    hint:'M9 16C9 13 5 13 5 8A7 7 0 0 1 19 8C19 13 15 13 15 16ZM10 19H14M11 22H13M9 8Q9 5 12 5',
+    down:'M6 9L12 15 18 9',
+    next:'M3 12H21M14 5L21 12 14 19',
+    back:'M21 12H3M10 5L3 12 10 19',
+    yes:'M3 12L9 18 21 5',
+    no:'M5 5L19 19M19 5L5 19',
+    lock:'M6 10H18V20H6ZM9 10V7A3 3 0 0 1 15 7V10',
+    clock:'M12 2A10 10 0 1 0 12.01 2M12 6V12L16 14',
+    menu:'M2 5Q8 3 12 6Q16 3 22 5V20Q16 18 12 21Q8 18 2 20ZM12 6V21',
+    feather:'M2 22L17 7M7 17C4 10 14 2 22 2L20 9 16 11 19 11 15 15 10 15 12 17Z'
+  };
+  return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
+};
+const flourish = `<svg viewBox="0 0 129 32" class="sprig" aria-hidden="true">
+  <g fill="#eaba6a" stroke="#eaba6a">
+    <path d="M2 18Q44 13 86 18T117 10Q115 5 108 9M65 16Q89 14 94 6T103 8M77 18Q91 19 102 26" stroke-width="1.5" fill="none"/>
+    <path d="M91 18Q71 18 69 8Q77 8 91 18M112 7Q94 5 94 15Q98 16 112 7M80 18Q71 30 55 27Q67 19 80 18M105 21Q114 18 117 26Q105 25 105 21M43 16L53 12 65 16 53 20ZM124 13L128 17 124 21 120 17Z"/>
+    <circle cx="103" cy="27" r="2"/><circle cx="103" cy="7" r="2"/>
+  </g></svg>`;
+function scrollArt(turns) {
+  return `<svg viewBox="0 0 66 112" class="scroll" aria-hidden="true">
+    <path d="M6 11H53Q43 30 54 54T53 100H7Q15 77 5 54T6 11" fill="#ffebbc" stroke="#843e22" stroke-width="2"/>
+    <path d="M13 21H40M12 26H34M12 31H39M13 36H28M16 66H43M18 72H44M20 78H35" stroke="#a56c38" stroke-width="2"/>
+    <path d="M4 5H55Q63 10 55 16H5Q-4 10 4 5ZM8 94H57Q64 100 57 106H8Q1 100 8 94Z" fill="#e4b773" stroke="#783a27" stroke-width="2"/>
+    ${Array.from({length:turns},(_,i)=>`<path d="M${9+i*5} 93q-4 7 0 14" stroke="#8e4a25" stroke-width="2" fill="none"/>`).join('')}
+    <circle cx="34" cy="52" r="10" fill="#aa2035" stroke="#f1c062" stroke-width="2"/>
+    <text x="34" y="57" text-anchor="middle" fill="#fff3ac" font-size="15" font-weight="bold">${turns}</text>
+  </svg>`;
+}
+
+</script>
+  <script>
+// stage.js
+// Геометрия сцены. При переходе между рядами порядок концов двух нитей
+// показывает, где нужен «мостик». На игровой граф это никак не влияет.
+const Stage = (() => {
+  const panel = document.querySelector('#stage');
+  const silk = panel.querySelector('#threads');
+  const letters = panel.querySelector('#letters');
+  let paths = {}, points = {}, layout;
+  const px = n => `${n}px`;
+  function measure(level, watching) {
+    const n = level.rows.length;
+    const h = panel.clientHeight, w = panel.clientWidth;
+    const phone = w < 640, dense = h/n < 111;
+    const small = phone || dense, sideways = h/n<72 && w>=500;
+    const label = sideways?15:Math.round(small ? Math.min(22,Math.max(14,h/n*.17)) : Math.min(32,h/n*.17));
+    const cloud = sideways?15:small ? (dense?17:20) : Math.min(29,Math.round(h/n*.17));
+    const goal = sideways?21:small ? 27 : 36;
+    const tail = sideways?goal:label + goal + (small ? 0 : 6);
+    const head = sideways?2:watching ? cloud+5 : 6;
+    const gutter = watching ? cloud + Math.min(26,h/n*.165) : Math.min(36, h/n*.27);
+    const room = (h - head - tail - (n-1)*(label+gutter))/n;
+    const size = sideways?Math.floor((h-goal-2)/n*.87):Math.floor(Math.max(26,Math.min(
+      room*1.09,
+      w*(n===5?.195:n===4?.231:.304), 202
+    )));
+    const overlap = sideways?0:Math.round(.094*size);
+    const step = (h-head-tail+overlap-size)/(n-1);
+    const font = Math.max(10, Math.min(phone ? 14 : 19, Math.floor(label*.71), n===5?w/35:n===4?w/32:w/29));
+    panel.classList.toggle('sideways',sideways);
+    panel.classList.toggle('tight',dense);
+    panel.classList.toggle('small',small);
+    for(const [key,value] of Object.entries({size,label,cloud,goal,overlap,font})) {
+      panel.style.setProperty('--'+key,px(value));
+    }
+    points = {};
+    level.rows.forEach((row,i) => [...row].forEach((id,j) => {
+      const x = w*level.x[i][j]/100, top = head+i*step;
+      const button = panel.querySelector(`[data-seat="${id}"]`);
+      button.classList.toggle('leftSide',level.x[i][j]<=50);
+      button.style.left = px(x);
+      button.style.top = px(top);
+      points[id] = {x,top,y:top+size*.54};
+    }));
+    layout = {w,h,size,phone,label,cloud,step,overlap,watching,sideways};
+    const tip = panel.querySelector('#tip');
+    tip.style.top = px(points.A.top+size*.53);
+    const names=panel.querySelectorAll('.movable .ribbon span');
+    const middle=w*.44-Math.max(size,names[0].offsetWidth,names[1].offsetWidth);
+    tip.style.width = px(Math.max(140,middle-39));
+    draw(level);
+  }
+
+  function draw(level) {
+    // Концы спрятаны под креслами. Для вертикальных нитей оставляем проход
+    // между лентой с именем и облачком над следующим героем.
+    const {size,label,overlap,watching,cloud,sideways} = layout;
+    let edges = [];
+    for (const [from,dests] of Object.entries(level.links)) {
+      for (const to of dests) {
+        const a = points[from], b = points[to];
+        const dx = b.x-a.x;
+        const pad = Math.min(size*.31, Math.abs(dx)*.24);
+        const x1 = a.x + Math.sign(dx)*pad, x2 = b.x - Math.sign(dx)*pad*.72;
+        const y1 = sideways?a.top+size*.84:a.top + size - overlap + label*.42 - Math.min(size*.27, Math.abs(dx)*.28);
+        const y2 = b.top + size*.32;
+        edges.push({from,to,key:from+to,x1,y1,x2,y2,dx:x2-x1,dy:y2-y1});
+      }
+    }
+    paths = {};
+    silk.innerHTML = edges.map((e,i) => {
+      const {x1,y1,x2,y2,dx,dy,key} = e;
+      let d = `M${x1} ${y1}`, knot=.5;
+      for(const f of edges.slice(0,i)){
+        if(f.from===e.from || f.to===e.to || points[e.from].top!==points[f.from].top) continue;
+        const div = dx*f.dy-dy*f.dx;
+        if(!div) continue;
+        const u = ((f.x1-x1)*f.dy-(f.y1-y1)*f.dx)/div;
+        const v = ((f.x1-x1)*dy-(f.y1-y1)*dx)/div;
+        if (u<=0 || u>=1 || v<=0 || v>=1) continue;
+        const span = Math.hypot(dx,dy), g = Math.min(.17,10/span);
+        d+=`L${x1+(u-g)*dx} ${y1+(u-g)*dy} Q${x1+u*dx-1.6*g*dy} ${y1+u*dy+1.6*g*dx} ${x1+(u+g)*dx} ${y1+(u+g)*dy}`;
+        knot = u<.53?.75:.27;
+        f.cross = v;
+      }
+      d+=`L${x2} ${y2}`;
+      paths[key] = {...e,d,knot};
+      return `<g data-edge="${key}"><path class="gap" d="${d}"/><path class="silk" d="${d}"/><g class="knot"><path d="M-5-5L0-2 5-5 0 6Z"/></g></g>`;
+    }).join('');
+    for (const [key,edge] of Object.entries(paths)) {
+      edge.group=silk.querySelector(`[data-edge="${key}"]`);
+      edge.line=edge.group.querySelector('.silk');
+      edge.len=edge.line.getTotalLength();
+      const f=edges.find(e=>e.key===key);
+      if(f.cross) edge.knot=f.cross<.5?.71:.29;
+      if(!sideways && !f.cross && edge.knot===.5 && Math.abs(edge.dx)<size*1.2) {
+        const ribbonEnd=points[edge.from].top+size-overlap+label;
+        const receivingTop=points[edge.to].top-(watching?cloud+2:0);
+        edge.knot=((ribbonEnd+receivingTop)/2-edge.y1)/edge.dy;
+      }
+      // Стрелка чуть ближе к принимающему гостю.
+      const p=edge.line.getPointAtLength(edge.len * edge.knot);
+      const deg=Math.atan2(edge.dy,edge.dx)*180/Math.PI-90;
+      edge.group.querySelector('.knot').setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${deg}) scale(${layout.phone?.72:1})`);
+    }
+  }
+
+  function highlight(choice, wave, tick, trace) {
+    const sent = {};
+    if (wave) for (const part of wave.ticks.slice(0,tick+1))
+      for(const m of part.arrivals) sent[m.from+m.to]=m;
+    for(const [edge, path] of Object.entries(paths)) {
+      let style='';
+      if(trace) style = trace.active.includes(edge)?'active':trace.late.includes(edge)?'late':trace.blocked.includes(edge)?'blocked':'dim';
+      else if(choice) style = edge[0]===choice?'active':'faint';
+      else if(sent[edge]) style=sent[edge].late?'late':'lit';
+      if(sent[edge]) style += sent[edge].word==='W'?' rings':' carriage';
+      path.group.setAttribute('class',style);
+    }
+  }
+
+  function send(messages) {
+    letters.replaceChildren();
+    for(const msg of messages) {
+      const node=document.createElement('span');
+      node.className = 'letter';
+      node.innerHTML = Prop('note') + `<i>${Prop(msg.word)}</i>`;
+      node.dataset.path=msg.from+msg.to;
+      letters.append(node);
+    }
+  }
+
+  function travel(fraction,reduced) {
+    const progress=Math.min(1,Math.max(0,(fraction-.14)/.84));
+    for (const letter of letters.children) {
+      const edge=paths[letter.dataset.path];
+      const p=edge.line.getPointAtLength(edge.len*(reduced?.5:progress));
+      letter.style.opacity = String(reduced ? .95 : Math.min(1, progress*7, (1-progress)*8));
+      letter.style.transform=`translate(${p.x}px,${p.y}px) translate(-50%,-50%) rotate(${reduced?0:Math.sign(edge.dx)*(progress-.5)*27}deg)`;
+    }
+  }
+  return {measure,highlight,send,travel};
+})();
+
+</script>
+  <script>
+// theatre.js
+(() => {
+  'use strict';
+  const $ = sel => document.querySelector(sel);
+  const main=$('main'), book=$('#book'), intro=$('#intro'), ending=$('#ending');
+  const controls=$('#controls'), caption=$('#caption'), cast=$('#cast'), tip=$('#tip');
+  const words={W:'Свадьба',E:'Побег',X:'Сомнение','-':'Не услышал','*':'Неважно'};
+  const roles={s:'Невеста','.':'Придворный',J:'Шут',C:'Камергер'};
+  const reactions={W:'wedding',E:'escape',X:'doubt','-':'silent'};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const slot='whisper-01', beat=850;
+  const data = {version:1,current:1,open:1,done:[],sound:true};
+  try {
+    const d=JSON.parse(localStorage.getItem(slot));
+    if (d?.version===1 && LEVELS[d.current-1] && LEVELS[d.open-1] && Array.isArray(d.done))
+      Object.assign(data,d);
+  } catch { /* В приватном режиме прогресс остаётся в памяти вкладки. */ }
+  function save() { try { localStorage.setItem(slot, JSON.stringify(data)); } catch {} }
+  let level, movable, audience, row, history, mode, choice, wave, tick, cards, inspect;
+  let frame, lastTime, elapsed=0, stepOnly=false, startTalking, curtainCall;
+  const remaining=()=>level.limit-history.length;
+  const nameOf=id=>roles[roleOf(id)]||level.people[audience.indexOf(id)];
+  const roleOf=id=>id==='s'?'s':row[movable.indexOf(id)];
+  const speak=str=>$('#announce').textContent=str;
+
+  function soundButton(){
+    const b=$('#audio');
+    b.setAttribute('aria-pressed',String(data.sound));
+    b.title=data.sound?'Выключить звук':'Включить звук';
+    b.setAttribute('aria-label',b.title);
+    b.innerHTML=Icon(data.sound?'volume':'mute');
+    Sound.enable(data.sound);
+  }
+  function stopIntro(){
+    clearTimeout(startTalking);
+    intro.hidden=true;
+  }
+  function prologue(i=0){
+    if (i===3) return stopIntro();
+    const lines=['Я сбегаю со своей свадьбы','А как же я?','С тобой, конечно. Кольца взял?'];
+    intro.hidden=false;
+    intro.className=i===1?'right':'left';
+    intro.innerHTML=`<strong>${i===1?'Жених':'Невеста'}</strong>«${lines[i]}»<small>Пропустить ${Icon('next')}</small>`;
+    startTalking=setTimeout(()=>prologue(i+1), [2550,1900,3100][i]);
+  }
+  function openScene(id){
+    if (id>data.open) return;
+    if (book.open) book.close();
+    if (ending.open) ending.close();
+    level=LEVELS[id-1];
+    data.current=id;
+    save();
+    movable=level.rows.slice(1,-1).join('');
+    audience=level.rows.at(-1);
+    row=level.start;
+    history=[];
+    main.dataset.scene=id;
+    $('#scenes').innerHTML=`${Icon('menu')}<span>Сцена ${id} <em>/ 8</em></span>${Icon('down')}`;
+    $('h1').innerHTML=`${flourish}<span>${level.title}</span>${flourish}`;
+    $('#mission').textContent=level.mission;
+    edit();
+  }
+  function clearWave(){
+    cancelAnimationFrame(frame);
+    clearTimeout(curtainCall);
+    Sound.stop();
+    stopIntro();
+    Stage.send([]);
+    wave=null;
+    inspect=null;
+    tick=0;
+    choice=null;
+    elapsed=0;
+    stepOnly=false;
+  }
+  function edit(){
+    clearWave();
+    mode='edit';
+    populate();
+    paint();
+  }
+  function populate(){
+    cards={};
+    cast.replaceChildren();
+    for(const id of level.rows.join('')){
+      const index=audience.indexOf(id), goal=level.goal[index];
+      const name=nameOf(id);
+      const b=document.createElement('button');
+      b.dataset.seat=id;
+      const canMove=movable.includes(id);
+      b.className=`guest ${canMove?'movable':id==='s'?'bride':'listener'}`;
+      b.setAttribute('aria-label',name+(goal?`, нужно услышать «${words[goal]}»`:''));
+      b.innerHTML=`<span class="bust">${portrait(name)}</span>
+        <span class="ribbon"><span>${name}</span></span>
+        ${goal?`<span class="goal">${Prop(goal)}<span>${words[goal]}</span></span>`:''}
+        <span class="speech"></span>`;
+      cards[id]=b;
+      cast.append(b);
+    }
+  }
+  function seatClick(id){
+    if (mode==='result') {
+      clearTimeout(curtainCall);
+      inspect=inspect===id?null:id;
+      paint();
+      return;
+    }
+    if(mode!=='edit'||!movable.includes(id)||!remaining()) return;
+    if(!choice||choice===id) {
+      choice=choice?null:id;
+      if(choice) Sound.play('paper');
+      paint();
+      return;
+    }
+    const a=movable.indexOf(choice), b=movable.indexOf(id);
+    if(row[a]===row[b]){
+      choice=null;
+      paint();
+      speak('Одинаковые роли. Обмен не потрачен.');
+      return;
+    }
+    const first=choice;
+    history.push(row);
+    const changed=[...row];
+    [changed[a],changed[b]]=[changed[b],changed[a]];
+    row=changed.join('');
+    const keyboard=cards[id].matches(':focus-visible');
+    choice=null;
+    populate();
+    paint();
+    Sound.play('swap');
+    if(!reduce.matches){
+      for(const [to,from] of [[id,first],[first,id]]){
+        const dx = cards[from].offsetLeft-cards[to].offsetLeft;
+        const dy = cards[from].offsetTop-cards[to].offsetTop;
+        cards[to].animate([
+          {translate:`${dx}px ${dy}px`,rotate:'0deg'},
+          {translate:`${dx*.5}px ${dy*.5+Math.sign(dx)*26}px`,rotate:`${Math.sign(dx)*7}deg`},
+          {translate:'0px 0px',rotate:'0deg'}],{duration:380,easing:'ease-in-out'});
+      }
+    }
+    if(keyboard) (remaining()?cards[id]:$('#start')).focus();
+    speak(`Обмен сделан. Осталось обменов ${remaining()}.`);
+  }
+
+  function order() {
+    if(mode!=='edit') return '';
+    if(level.id===1 && choice)
+      return roleOf(choice)==='J'?'Шут превратит «Свадьбу» в «Побег». С кем его поменять?':'Придворный передаст «Свадьбу» без изменений. С кем его поменять?';
+    if(level.id===1) return history.length?'Теперь нажми «Шепнуть».':'Шут говорит наоборот. Выбери его и укажи, с кем поменять.';
+    return {
+      2:'«Свадьба» и «Побег» в один такт заставят летописца сомневаться и молчать.',
+      3:'Если придворный сомневается, от него дальше не идёт ни одна весть.',
+      4:'Если камергер услышал весть в такт 1, из-за поклона соседи услышат её в такт 3.'
+    }[level.id] || '';
+  }
+  function describe(id, error=false){
+    const s=wave.seats[id], who=nameOf(id);
+    const word=w=>`«${words[w]}»`;
+    const reason=s.late.find(m=>m.word!==s.heard);
+    if (error && reason && s.heard!=='X') {
+      const first=s.heard==='W'?'свадьбу':'побег', late=reason.word==='W'?'свадьбу':'побег';
+      return `${who} ${who==='Тётушка'?'услышала':'услышал'} про ${first} в такт ${s.time}. Про ${late} сказали слишком поздно, в такт ${reason.t}.`;
+    }
+    if (s.heard==='-'){
+      const stopped=Wave.trace(wave,id).stops.map(nameOf);
+      return `${who} ${who==='Тётушка'?'не услышала':'не услышал'} ни слова. Из-за сомнения ${stopped.length===1?'замолчал':'замолчали'} ${stopped.join(' и ').toLowerCase()}.`;
+    }
+    if(id==='s') return 'Невеста начинает волну. «Свадьба» отправляется в такт 0.';
+    const extra = s.late.map(m=>` ${nameOf(m.from)} опоздал в такт ${m.t} со словом ${word(m.word)}.`).join('');
+    if(s.heard==='X') return `${who} сомневается. В такт ${s.time} одновременно пришли «Свадьба» и «Побег».${extra}`;
+    if(s.role==='J') return `Шут · Такт ${s.time} · Услышал ${word(s.heard)}. Сказал ${word(s.said)}.${extra}`;
+    if(s.role==='C') return `Камергер · Услышал ${word(s.heard)} в такт ${s.time}, поклонился и передал в такт ${s.sendTime}.${extra}`;
+    const subject=who==='Тётушка'?'услышала':'услышал';
+    const sources=s.sources.map(m=>nameOf(m.from)).join(', ').toLowerCase();
+    const target=level.goal[audience.indexOf(id)];
+    if(error) return `${who} ${subject} ${word(s.heard)} в такт ${s.time}. Требовалось ${word(target)}.`;
+    return `${who} ${subject} ${word(s.heard)} в такт ${s.time}. ${s.sources.length===1?'Источник':'Источники'} — ${sources}.${extra}`;
+  }
+  function instructions(){
+    tip.hidden=true;
+    caption.className=mode;
+    let text='';
+    if(mode==='edit'){
+      const msg=order();
+      if(level.id===1 && $('#stage').clientWidth>=755 && innerHeight>=490) {
+        tip.hidden=false;
+        tip.innerHTML=`<span>${Icon('swap')}</span>${msg}`;
+      } else if(msg) text=`<span>${msg}</span>`;
+    } else if(mode==='result') {
+      const failure=audience[wave.matches.indexOf(false)];
+      const line=inspect?describe(inspect,inspect===failure):wave.win?level.line:describe(failure,true);
+      text=`<span>${line}</span><small>${inspect?'Кто сказал? Выбери другого гостя.':'Кто сказал? Нажми на гостя.'}</small>`;
+    } else {
+      const part=wave.ticks[tick];
+      const speakers=part.decisions.map(id=>wave.seats[id]);
+      const j=speakers.find(s=>s.role==='J'&&s.said!=='-');
+      const c=speakers.find(s=>s.role==='C'&&s.said!=='-');
+      let msg=tick===0?'Невеста шепчет «Свадьба».':j?`Шут услышал «${words[j.heard]}» и говорит «${words[j.said]}».`:
+        c?'Камергер кланяется. Его весть подождёт такт.':speakers.some(s=>s.heard==='X')?'Две версии сразу. Кто сомневается, тот молчит.':
+        part.arrivals.some(m=>m.late)?'Поздно! Важна только первая весть.':'Каждый верит первому слову.';
+      if(level.id===4 && tick===wave.seats.l.time)
+        msg=`Тётушка услышала «${words[wave.seats.l.heard]}».${wave.seats.l.late.length?' Другую весть она уже не примет.':''}`;
+      text=`<span>${msg}</span>`;
+    }
+    caption.innerHTML=text;
+    caption.hidden=!text;
+  }
+
+  function updateCards(trace){
+    for(const [id,b] of Object.entries(cards)) {
+      const s=wave?.seats[id], finished=mode==='result';
+      const enabled=finished || mode==='edit' && movable.includes(id) && remaining()>0;
+      b.disabled=!enabled;
+      b.classList.toggle('selected',choice===id);
+      b.classList.toggle('inspect',inspect===id);
+      b.classList.toggle('irrelevant',!!trace && !trace.seats.includes(id));
+      b.classList.toggle('invite',mode==='edit' && level.id===1 && enabled && !choice);
+      if(!s) continue;
+      const decided=s.time!==null && s.time<=tick;
+      if(!decided && !finished) continue;
+      b.classList.toggle('bow',s.role==='C' && s.said!=='-' && tick===s.time);
+      const speech=b.querySelector('.speech');
+      if(!speech.childElementCount) {
+        b.classList.add(reactions[s.heard]);
+        const flip=s.role==='J'&&s.said!=='-';
+        if(flip) b.classList.add('flipped');
+        speech.innerHTML=`<span>${Prop(s.heard)}<span>${words[s.heard]}</span></span>`+
+          (flip?`<span>${Prop(s.said)}<span>${words[s.said]}</span></span>`:'')+
+          (decided?`<b title="Такт ${s.time}">${s.time}</b>`:'');
+        b.setAttribute('aria-label',describe(id));
+      }
+      b.classList.toggle('traced',!!trace);
+      if(s.late.some(m=>m.t<=tick) && !b.querySelector('.fan')) {
+        b.insertAdjacentHTML('beforeend',`<span class="fan">${Prop('fan')}${Prop('note')}</span>`);
+      }
+      if (!finished || !audience.includes(id)) continue;
+      const matched=wave.matches[audience.indexOf(id)];
+      if(!b.querySelector('.seal')){
+        b.insertAdjacentHTML('beforeend',`<span class="seal ${matched?'yes':'no'}">${Icon(matched?'yes':'no')}</span>`);
+        if(wave.win && nameOf(id)==='Король'){
+          b.classList.add('royal');
+          b.insertAdjacentHTML('beforeend',scrollArt(data.done.length));
+        }
+        if(wave.win && nameOf(id)==='Жених') b.insertAdjacentHTML('beforeend',`<span class="pocket">${Prop('W')}</span>`);
+      }
+    }
+  }
+
+  const btn=(id,text,icon,primary=false,disabled=false)=>
+    `<button id="${id}" class="${primary?'primary':'action'}" ${disabled?'disabled':''} title="${text}" aria-label="${text}">${Icon(icon)}<span>${text}</span></button>`;
+  let lastToolbar='';
+  function toolbar(){
+    let content='';
+    const title=(icon,text,num)=>`<span class="counter">${Icon(icon)}<span>${text}</span><strong>${num}</strong></span>`;
+    if(mode==='edit') {
+      content=title('swap','Обмены',`${remaining()}<i> / ${level.limit}</i>`)+
+        btn('undo','Отменить','undo',false,!history.length)+btn('reset','Сначала','reset',false,!history.length)+
+        btn('start','Шепнуть','feather',true)+btn('step','По тактам','step')+btn('hint','Намёк','hint');
+    } else if (mode==='play'||mode==='pause'){
+      content=title('clock','Такт',tick)+btn('back','К рассадке','back')+
+        (mode==='play'?btn('pause','Пауза','pause',true):btn('resume','Продолжить','play',true)+btn('step','Следующий такт','step'));
+    } else {
+      const next=level.id<8?btn('next','Дальше','next',true):btn('finale','К десерту','next',true);
+      content=`<span class="verdict">${Icon(wave.win?'yes':'no')}${wave.win?'Сцена пройдена':'Путаница!'}</span>`+
+         btn('replay','Повторить','reset')+btn('back','К рассадке','back',!wave.win&&!!remaining())+
+         (wave.win?next:remaining()?'':btn('undo','Отменить','undo',true));
+    }
+    const focused=controls.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+    const old=document.activeElement.id;
+    if(lastToolbar!==content) {
+      lastToolbar=content;
+      controls.innerHTML=content;
+      if(focused) (controls.querySelector(`#${old}:enabled`)||controls.querySelector('.primary')).focus();
+    }
+  }
+  function paint(){
+    main.dataset.mode=mode;
+    main.dataset.moves=remaining();
+    main.dataset.tick=tick;
+    main.dataset.win=mode==='result'?wave.win:'';
+    const trace=inspect?Wave.trace(wave,inspect):null;
+    instructions();
+    updateCards(trace);
+    toolbar();
+    Stage.measure(level,mode!=='edit');
+    Stage.highlight(choice,wave,tick,trace);
+    if(mode==='result' && wave.win) {
+      const speaker=[...audience].find(id=>level.line.startsWith(nameOf(id)+'.'));
+      cards[speaker].classList.toggle('speaker',!inspect);
+      const center=cards[speaker].getBoundingClientRect();
+      const space=Math.max(0,(innerWidth*.84-caption.offsetWidth)*.5);
+      const shift=Math.min(space,Math.max(-space,center.left+center.width/2-innerWidth/2));
+      caption.style.setProperty('--offset',!inspect && innerWidth>900?shift+'px':'0');
+    } else caption.style.removeProperty('--offset');
+  }
+
+  // У времени показа лишь одна точка входа. На паузе не теряем долю такта.
+  function playWave(once){
+    if(mode!=='edit'&&mode!=='result') return;
+    clearWave();
+    wave=Wave.simulate(level,row);
+    mode='play';
+    stepOnly=once;
+    populate();
+    arrive();
+    run();
+  }
+  function arrive(){
+    elapsed=0;
+    const event=wave.ticks[tick];
+    Sound.play('tick',tick);
+    for(const id of event.decisions) {
+      const s=wave.seats[id];
+      if(s.said!=='-' && s.role==='J') Sound.play('jester');
+      if(s.said!=='-' && s.role==='C') Sound.play('bow');
+    }
+    if(event.arrivals.some(m=>m.late)) Sound.play('paper');
+    if(tick===wave.ticks.length-1){
+      mode='result';
+      if(wave.win) {
+        if(!data.done.includes(level.id)) data.done.push(level.id);
+        data.open=Math.min(8,Math.max(data.open,level.id+1));
+        save();
+        Sound.play('win');
+        if(level.id===8) curtainCall=setTimeout(finale,2800);
+      } else inspect=audience[wave.matches.indexOf(false)];
+    } else if(tick && stepOnly) mode='pause';
+    paint();
+    Stage.send(mode==='play'?event.departures:[]);
+    Stage.travel(0,reduce.matches);
+  }
+  function advance(now) {
+    if(mode!=='play') return;
+    elapsed+=Math.max(0,now-lastTime);
+    lastTime=now;
+    if (elapsed>=beat) arriveAtNextTick();
+    else Stage.travel(elapsed/beat,reduce.matches);
+    if(mode==='play') frame=requestAnimationFrame(advance);
+  }
+  function arriveAtNextTick(){ tick++; arrive(); }
+  function run(){
+    lastTime=performance.now();
+    frame=requestAnimationFrame(advance);
+  }
+  function pause(){
+    if(mode!=='play') return;
+    cancelAnimationFrame(frame);
+    mode='pause';
+    paint();
+    if (elapsed>0) Stage.travel(elapsed/beat,reduce.matches);
+  }
+  function resume(once){
+    if(mode!=='pause') return;
+    stepOnly=once;
+    mode='play';
+    paint();
+    Stage.send(wave.ticks[tick].departures);
+    Stage.travel(elapsed/beat,reduce.matches);
+    run();
+  }
+
+  function page(title,body){
+    if(mode==='play') pause();
+    clearTimeout(curtainCall);
+    book.innerHTML=`<button id="close" aria-label="Закрыть">${Icon('no')}</button><h2 id="bookTitle">${title}</h2>${body}`;
+    book.showModal();
+    Sound.play('paper');
+  }
+  function chapters(){
+    if(ending.open) ending.close();
+    page('Шёпот при дворе',`<div class="chapters">${LEVELS.map(l=>
+      `<button data-scene-id="${l.id}" ${data.open<l.id?'disabled':''} ${l===level?'aria-current="true"':''}>
+        <b>${l.id}</b>${l.title}${data.open<l.id?Icon('lock'):data.done.includes(l.id)?Icon('yes'):''}</button>`).join('')}</div>`);
+  }
+  function rules(){
+    const glossary=(sign,label)=>`<p class="entry">${Prop(sign)}<span><b>${words[sign]}</b> — ${label}</span></p>`;
+    page('Шёпот при дворе',`<p>Пока король произносит тост в двенадцати томах, молодые хотят тайно обвенчаться в деревенской часовне и вернуться к десерту.</p>
+      ${glossary('W','во дворце всё по плану. Невеста всегда начинает с этого слова.')}
+      ${glossary('E','пора действовать тайно.')}
+      ${glossary('X','обе версии пришли в один такт. Гость молчит.')}
+      ${glossary('*','подойдёт любой исход.')}
+      <p>Печати внизу показывают цель. Нажми по очереди на двух гостей в середине зала, чтобы поменять их местами. Затем нажми «Шепнуть».</p>
+      <p>Гость верит первой вести и шепчет её по двум нитям. Шут меняет слово на противоположное.${data.open>=4?' Камергер задерживает весть на один такт.':''}</p>
+      <p>После волны нажми на гостя, чтобы увидеть путь вести и номера тактов. Пунктиром отмечены опоздания.</p>`);
+  }
+  function finale(){
+    clearTimeout(curtainCall);
+    if(mode!=='result'||!wave.win||level.id!==8||ending.open) return;
+    ending.innerHTML=`<div class="journey">${Prop('coach')}</div>
+      <div class="return"><h2>К десерту</h2><div class="pair wedding">${portrait('Невеста')}${Prop('W')}${portrait('Жених')}</div>
+      <p>${level.line}</p>${Prop('dessert')}</div>
+      <div class="finalBtns">${btn('again','Ещё раз','reset',true)}${btn('choose','Выбрать сцену','menu')}</div>
+      <button id="review">Кто сказал?</button>`;
+    ending.showModal();
+    Sound.play('chapel');
+  }
+
+  const actions={
+    scenes:chapters, rules, audio:()=>{
+      data.sound=!data.sound;
+      soundButton(); Sound.unlock(); Sound.play('tick'); save();
+    },
+    close:()=>book.close(), hint:()=>page('Намёк',`<p class="hint">${level.hint}</p>`),
+    start:()=>playWave(false), step:()=>mode==='edit'?playWave(true):resume(true),
+    back:edit, pause, resume:()=>resume(false), replay:()=>playWave(false),
+    next:()=>openScene(level.id+1),
+    undo:()=>{if(history.length){row=history.pop();edit();Sound.play('swap');}},
+    reset:()=>openScene(level.id),
+    finale, again:()=>openScene(1), choose:chapters, review:()=>ending.close()
+  };
+  let lastAct;
+  document.addEventListener('click',e=>{
+    Sound.unlock();
+    const b=e.target.closest('button');
+    if(!intro.hidden) stopIntro();
+    if(!b||b.disabled) return;
+    const time=performance.now();
+    // Не превращаем вторую половину двойного клика в нажатие новой кнопки.
+    if(e.detail && lastAct && time-lastAct.time<180 && Math.hypot(lastAct.x-e.clientX,lastAct.y-e.clientY)<8 && b!==lastAct.el) return;
+    lastAct={el:b,time,x:e.clientX,y:e.clientY};
+    if(b.dataset.seat) seatClick(b.dataset.seat);
+    else if(b.dataset.sceneId) openScene(+b.dataset.sceneId);
+    else actions[b.id]?.();
+  });
+  document.addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===' ')&&e.repeat){ e.preventDefault();return; }
+    if(e.key==='Escape'&&!book.open&&!ending.open){
+      stopIntro();
+      if(mode==='play') pause();
+      else if(choice||inspect){choice=inspect=null;paint();}
+    }
+  });
+  book.addEventListener('click',e=>{
+    if(e.target!==book) return;
+    const r=book.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) book.close();
+  });
+  window.addEventListener('resize',()=>{paint();Stage.travel(elapsed/beat,reduce.matches);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) pause();});
+  soundButton();
+  openScene(data.current);
+  if(level.id===1 && !data.done.length) prologue();
+})();
+
+</script>
+</body>
+</html>
